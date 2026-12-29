@@ -1,6 +1,24 @@
 [
  {
   "mois": "2026-11",
+  "ville": "Antony",
+  "dpe_prevus": 178.5,
+  "dpe_reels": 117,
+  "ventes_prevues": 44.1,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Asnières-sur-Seine",
+  "dpe_prevus": 290.4,
+  "dpe_reels": 262,
+  "ventes_prevues": 73.3,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
   "ville": "Boulogne-Billancourt",
   "dpe_prevus": 456.2,
   "dpe_reels": 387,
@@ -19,10 +37,37 @@
  },
  {
   "mois": "2026-11",
+  "ville": "Clichy",
+  "dpe_prevus": 198.7,
+  "dpe_reels": 175,
+  "ventes_prevues": 54.4,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Colombes",
+  "dpe_prevus": 226.4,
+  "dpe_reels": 181,
+  "ventes_prevues": 59.7,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
   "ville": "Courbevoie",
   "dpe_prevus": 300.9,
   "dpe_reels": 229,
   "ventes_prevues": 70.3,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Garches",
+  "dpe_prevus": 54.1,
+  "dpe_reels": 55,
+  "ventes_prevues": 15.4,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
  },
@@ -50,6 +95,24 @@
   "dpe_prevus": 253.8,
   "dpe_reels": 229,
   "ventes_prevues": 69.2,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Malakoff",
+  "dpe_prevus": 69.2,
+  "dpe_reels": 73,
+  "ventes_prevues": 20.7,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Meudon",
+  "dpe_prevus": 102.2,
+  "dpe_reels": 100,
+  "ventes_prevues": 38.4,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
  },
@@ -100,10 +163,28 @@
  },
  {
   "mois": "2026-11",
+  "ville": "Sceaux",
+  "dpe_prevus": 53.2,
+  "dpe_reels": 47,
+  "ventes_prevues": 10.0,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
   "ville": "Suresnes",
   "dpe_prevus": 120.3,
   "dpe_reels": 118,
   "ventes_prevues": 37.6,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Vanves",
+  "dpe_prevus": 75.3,
+  "dpe_reels": 62,
+  "ventes_prevues": 19.0,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
  },
