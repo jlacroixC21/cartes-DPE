@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Taux de rotation - __VILLE__</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"DM Sans",sans-serif;background:#0a0f1a;color:#e8e6e1;height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#1a2744,#0d1b2a);padding:8px 16px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0;z-index:1000}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.hl{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;background:linear-gradient(135deg,#e07c4f,#d4a574);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#0d1b2a}
+h1{font-size:15px;font-weight:700;color:#f0ece6}h1 span{color:#e07c4f}.sub{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1.5px}
+.st{display:flex;gap:10px;font-size:11px;color:rgba(255,255,255,.55);align-items:center;flex-wrap:wrap}.sv{font-weight:700;color:#e07c4f;font-size:13px}
+.view-tabs{display:flex;gap:0;margin-top:8px;border-bottom:2px solid rgba(255,255,255,.06)}
+.vtab{background:none;border:none;color:rgba(255,255,255,.45);padding:6px 16px;font-size:12px;font-family:inherit;cursor:pointer;font-weight:700;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+.vtab:hover{color:rgba(255,255,255,.7)}.vtab.ac{color:#e07c4f;border-bottom-color:#e07c4f}
+.filter-bar{display:flex;padding:7px 0 2px;flex-wrap:wrap;gap:5px 14px;align-items:center}
+.grp{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.fl-label{font-size:9px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1px;margin-right:3px}
+.fb{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#c8c4be;padding:4px 9px;border-radius:4px;font-size:10px;font-family:inherit;cursor:pointer;transition:all .2s;font-weight:600}.fb:hover{background:rgba(255,255,255,.12)}.fb.ac{border-color:#e07c4f;color:#e07c4f;background:rgba(224,124,79,.15)}
+#map{flex:1;width:100%}
+#list-view{flex:1;width:100%;overflow:auto;display:none;background:#0d1117;padding:14px}
+table{border-collapse:collapse;width:100%;max-width:1100px;font-size:12px}
+th{position:sticky;top:-14px;background:#1a2744;color:rgba(255,255,255,.6);font-size:9px;text-transform:uppercase;letter-spacing:1px;padding:8px;text-align:right;cursor:pointer;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th.so{color:#e07c4f}td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.zr{cursor:pointer}tr.zr:hover td{background:rgba(224,124,79,.08)}tr.tot td{font-weight:700;border-top:2px solid rgba(255,255,255,.2);color:#f0ece6}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.bar{display:inline-block;height:6px;border-radius:3px;vertical-align:middle;margin-left:6px}
+.note{max-width:1100px;font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;margin-top:14px}.note b{color:rgba(255,255,255,.75)}
+.legend{background:rgba(26,39,68,.94);color:#e8e6e1;border:1px solid rgba(255,255,255,.1);padding:11px 13px;border-radius:10px;font:11px "DM Sans",sans-serif;line-height:1.5;box-shadow:0 4px 18px rgba(13,27,42,.25)}.legend .ramp{display:flex;height:12px;border-radius:6px;overflow:hidden;width:210px}.legend .ramp i{flex:1;margin:0;width:auto;height:auto;border-radius:0}.legend .tk{display:flex;width:210px;font-size:10px;color:rgba(255,255,255,.6);margin-top:2px}.legend .tk span{flex:1;text-align:right;transform:translateX(50%)}.legend .tk span:last-child{visibility:hidden}.legend .hint{margin-top:7px;color:rgba(255,255,255,.55);font-size:10px;max-width:210px;line-height:1.4}
+.legend b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.6);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:11px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+.zlab{background:#fff;border-radius:999px;color:#1a2744;font:700 13px "DM Sans",sans-serif;padding:3px 10px 3px 8px;white-space:nowrap;box-shadow:0 2px 8px rgba(13,27,42,.35);transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px}.zlab i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.zlab em{font-style:normal;font-weight:500;font-size:10px;color:#5b6478}.zname{font:700 10px "DM Sans",sans-serif;color:#1a2744;text-transform:uppercase;letter-spacing:.8px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap;transform:translate(-50%,-30px);display:inline-block}
+
+.leaflet-popup-content-wrapper{background:#0d1b2a;color:#e8e6e1;border-radius:8px}.leaflet-popup-tip{background:#0d1b2a}
+.leaflet-popup-content{font:12px "DM Sans",sans-serif;margin:11px 13px;line-height:1.55;min-width:210px}
+.pt{font-weight:700;font-size:13px;color:#f0ece6}.pr{font-size:22px;font-weight:700;color:#e07c4f;line-height:1.2}.pk{color:rgba(255,255,255,.5)}
+.pg{display:grid;grid-template-columns:auto auto;gap:1px 14px;margin-top:6px}.pg span:nth-child(even){text-align:right;font-weight:700}
+.yb{display:flex;gap:4px;align-items:flex-end;height:44px;margin-top:8px}.yb div{flex:1;background:#e07c4f;border-radius:2px 2px 0 0;position:relative;min-height:2px}.yb div span{position:absolute;top:-13px;left:0;right:0;text-align:center;font-size:9px;color:rgba(255,255,255,.7)}
+.yl{display:flex;gap:4px;font-size:9px;color:rgba(255,255,255,.45)}.yl span{flex:1;text-align:center}
+.leaflet-popup-content a{color:#e07c4f}
+.tsw{position:absolute;bottom:30px;left:10px;z-index:800;display:flex;flex-direction:column;gap:3px}.ts{background:rgba(26,39,68,.92);border:1px solid rgba(255,255,255,.1);color:#c8c4be;padding:5px 10px;border-radius:5px;font:600 10px "DM Sans",sans-serif;cursor:pointer}.ts.ac{border-color:#e07c4f;color:#e07c4f}
+#mapwrap{flex:1;position:relative;display:flex}#map{background:#eef0f3;min-height:300px}html,body{height:100%}.leaflet-zones-pane{mix-blend-mode:multiply}.rlab{position:absolute;white-space:nowrap;font:600 10px "DM Sans",sans-serif;color:#27304d;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;transform-origin:0 0;pointer-events:none;letter-spacing:.2px}.rlab.mj{font-weight:700;font-size:11px}.vname{font:700 15px "DM Sans",sans-serif;color:#5b6478;text-transform:uppercase;letter-spacing:3px;white-space:nowrap;transform:translate(-50%,-50%);display:inline-block;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}.vname small{display:block;font-size:9px;letter-spacing:1px;font-weight:500;text-align:center;color:#8a91a1}#d-view,#im-view{flex:1;width:100%;overflow:auto;display:none;background:#0d1117;padding:14px}#im-view h2{font-size:13px;color:#f0ece6;margin:18px 0 8px}#im-view input,#im-view select{background:rgba(255,255,255,.06);color:#e8e6e1;border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:4px 6px;font:11px "DM Sans",sans-serif}#tim td{text-align:center}#tim td:first-child,#tim td:nth-child(2),#tim th:first-child,#tim th:nth-child(2){text-align:left}.ybar{display:inline-flex;gap:2px;vertical-align:middle}.ybar i{display:inline-block;min-width:15px;padding:1px 2px;border-radius:3px;background:rgba(255,255,255,.07);font-style:normal;font-size:10px;color:rgba(255,255,255,.75)}.ybar i.on{background:rgba(224,124,79,.55);color:#fff}
+#d-view h2{font-size:13px;color:#f0ece6;margin:18px 0 8px}
+#td th{white-space:normal;min-width:62px}#tdm th{text-align:center;top:0;cursor:default}#tdm td{text-align:center;min-width:48px;padding:4px 5px}#tdm td:first-child,#tdm th:first-child{text-align:left;min-width:160px;position:sticky;left:0;background:#131a2b}
+#tdm td small{display:block;font-size:9px;color:rgba(255,255,255,.5)}
+.st-a{color:#7fd1a8;font-weight:700}.st-r{color:#f08a7a;font-weight:700}.st-n{color:rgba(255,255,255,.7)}
+.pr-h{background:#e07c4f;color:#fff}.pr-m{background:rgba(224,124,79,.35);color:#fff}.pr-n{background:rgba(255,255,255,.1);color:#ccc}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:700}
+#d-pr .fb{min-width:0}
+#f-view{flex:1;width:100%;overflow:auto;display:none;background:#0d1117;padding:14px}
+#f-view h2{font-size:13px;color:#f0ece6;margin:18px 0 8px}
+.fpar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px 13px;max-width:1180px}
+.fpar label{font-size:11px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:6px}
+.fpar input{width:62px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:5px;padding:5px 7px;font:700 13px "DM Sans",sans-serif;text-align:right}
+.fpar input:focus{outline:none;border-color:#e07c4f}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-width:1180px;margin-top:12px}
+.kc{background:linear-gradient(135deg,#1a2744,#131a2b);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:11px 13px}
+.kc .kl{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.5)}
+.kc .kv{font-size:22px;font-weight:700;color:#fff;margin-top:3px;line-height:1.15}
+.kc .ks{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px}
+.kc.hi{border-color:rgba(224,124,79,.6)}.kc.hi .kv{color:#e07c4f}
+#tf{max-width:1180px}#tf th{white-space:normal;min-width:70px}
+#tm{max-width:1180px;width:auto}#tm th{text-align:center;top:0;cursor:default}#tm td{text-align:center;min-width:64px}#tm td:first-child,#tm th:first-child{text-align:left;min-width:150px}
+td.pos{color:#7fd1a8}
+#prev-view{flex:1;width:100%;overflow:auto;display:none;background:#0d1117;padding:14px}#prev-view h2{font-size:13px;color:#f0ece6;margin:18px 0 8px}#pv-say{background:rgba(224,124,79,.1);border:1px solid rgba(224,124,79,.35);border-radius:8px;padding:10px 13px;font-size:13px;line-height:1.5;max-width:1100px;margin:10px 0}#pv-say b{color:#e07c4f}.pvw{overflow:auto;max-width:100%;border:1px solid rgba(255,255,255,.08);border-radius:8px}#tp{max-width:none;width:auto}#tp th{top:0;text-align:center;cursor:default;padding:6px 7px}#tp th small{display:block;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.4)}#tp td{text-align:center;padding:4px 6px;cursor:pointer;min-width:46px}#tp td b{display:block;font-size:14px;color:#fff}#tp td small{font-size:9px;color:rgba(255,255,255,.55)}#tp td:first-child,#tp th:first-child{position:sticky;left:0;background:#131a2b;text-align:left;z-index:2;min-width:170px;cursor:default}#tp td.sel{outline:2px solid #fff;outline-offset:-2px}#tp td.tt{background:#131a2b;font-weight:700}#ta td,#ta th{white-space:nowrap}#ta{max-width:900px}#rue-view{flex:1;width:100%;overflow:auto;display:none;background:#0d1117;padding:14px}#rq{width:100%;max-width:420px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#e8e6e1;padding:8px 11px;border-radius:6px;font:13px "DM Sans",sans-serif;margin-bottom:10px}#rq:focus{outline:none;border-color:#e07c4f}.leaflet-control-zoom a{color:#1a2744}
+</style></head><body>
+<header>
+<div class="hdr-top"><div class="hl"><div class="logo">&#8635;</div><div>
+<h1>__VILLE__ <span>&middot;</span> Taux de rotation des ventes</h1>
+<div class="sub">__NB__ logements vendus __PERIODE__ - __NQ__ quartiers IRIS - Sources DVF (DGFiP) &amp; INSEE RP 2021</div>
+</div></div>
+<div class="st">Ville : <span class="sv" id="k-rate">-</span> / an &middot; <span id="k-n">-</span> ventes &middot; 1 logement sur <span class="sv" id="k-inv">-</span> vendu chaque ann&eacute;e</div></div>
+<div class="view-tabs"><button class="vtab ac" id="vtab-carte">&#127758; Carte</button><button class="vtab" id="vtab-liste">&#128203; Classement des quartiers</button><button class="vtab" id="vtab-im">&#127970; Immeubles</button><button class="vtab" id="vtab-d">&#128225; Suivi DPE</button><button class="vtab" id="vtab-f">&#128200; Pr&eacute;visionnel <span class="an-f"></span></button><button class="vtab" id="vtab-prev">&#128302; Pr&eacute;visions de ventes</button><button class="vtab" id="vtab-rue">&#128739; Toutes les rues</button></div>
+<div class="filter-bar">
+<div class="grp" id="g-vue"><span class="fl-label">Vue :</span><button class="fb ac" data-v="h">Historique</button><button class="fb" data-v="p">Pr&eacute;vision <span class="an-f"></span></button><button class="fb" data-v="d" id="vb-d">Suivi DPE</button><button class="fb" data-v="m">Prix au m&sup2;</button><button class="fb" data-v="i" id="vb-i">Immeubles</button></div>
+<div class="grp" id="g-ind" style="display:none"><span class="fl-label">Colorer par :</span><button class="fb ac" data-i="v">Ventes pr&eacute;vues</button><button class="fb" data-i="hon">Honoraires du march&eacute;</button><button class="fb" data-i="ca">Votre CA</button><button class="fb" data-i="rot">Taux de rotation</button></div>
+<div class="grp" id="g-per"><span class="fl-label">P&eacute;riode :</span></div>
+<div class="grp" id="g-type"><span class="fl-label">Biens :</span><button class="fb ac" data-t="all">Tous</button><button class="fb" data-t="A">Appartements</button><button class="fb" data-t="M">Maisons</button></div>
+<div class="grp" id="g-base"><span class="fl-label">Parc de r&eacute;f&eacute;rence :</span><button class="fb ac" data-b="tot">Tous logements</button><button class="fb" data-b="priv" title="Parc total moins les HLM (estimation INSEE), qui ne se vendent quasiment jamais">Hors HLM (estim&eacute;)</button></div>
+<div class="grp" id="g-pal"><span class="fl-label">Couleurs :</span></div>
+<div class="grp" id="g-rues"><span class="fl-label">Rues :</span><button class="fb ac" data-r="1">Noms des rues</button></div>
+<div class="grp" id="g-pts"><span class="fl-label">Ventes :</span><button class="fb ac" data-p="1">Masquer les ventes (points)</button></div>
+</div>
+</header>
+<div id="mapwrap"><div id="map"></div><div id="tmsg" style="display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:900;background:#1a2744;color:#fff;border:1px solid #e07c4f;border-radius:8px;padding:9px 14px;font-size:12px;line-height:1.45;max-width:520px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.35)"><b style="color:#e07c4f">Fond de carte bloqu&eacute; ici.</b> Les plans Rues, Satellite, Plan IGN et OSM ne peuvent pas se charger dans cet aper&ccedil;u. Ouvrez le fichier dans Chrome ou sur votre GitHub Pages pour les voir.</div><div class="tsw" id="tsw"><button class="ts ac" data-t="streets">Rues</button><button class="ts" data-t="sat">Satellite</button><button class="ts" data-t="ign">Plan IGN</button><button class="ts" data-t="osm">OSM</button></div></div>
+<div id="im-view">
+<div class="kp" id="im-kpi"></div>
+<h2>Immeubles o&ugrave; une vente est la plus probable dans les 12 prochains mois <small style="font-weight:500;color:rgba(255,255,255,.45)">(cliquer pour voir sur la carte &middot; cliquer sur un titre de colonne pour trier)</small></h2>
+<div class="filter-bar" style="padding-top:0"><div class="grp"><span class="fl-label">Quartier :</span><select id="im-q"><option value="-1">Tous</option></select></div>
+<div class="grp" id="im-taille"><span class="fl-label">Taille :</span><button class="fb ac" data-m="0">Tous</button><button class="fb" data-m="10">10 logements et +</button><button class="fb" data-m="30">30 et +</button><button class="fb" data-m="80">80 et +</button></div>
+<div class="grp"><span class="fl-label">Adresse :</span><input id="im-s" type="search" placeholder="Rechercher..."></div></div>
+<table id="tim"></table>
+<div class="note"><b>Logements par immeuble</b> : Registre national d'immatriculation des copropri&eacute;t&eacute;s (Anah), nombre de lots &agrave; usage d'habitation. Les immeubles qui ne sont pas en copropri&eacute;t&eacute; (HLM, immeubles d'un seul propri&eacute;taire, maisons) n'y figurent pas : ce sont justement ceux qui ne se vendent pas au d&eacute;tail.
+<b>Rattachement des ventes</b> : par la parcelle cadastrale de la vente DVF ; &agrave; d&eacute;faut par l'adresse, puis par le point de vente le plus proche (moins de 35 m). Une copropri&eacute;t&eacute; qui s'&eacute;tend sur plusieurs parcelles, ou plusieurs copropri&eacute;t&eacute;s sur une m&ecirc;me parcelle, forment un seul immeuble.
+<b>Taux de rotation</b> = ventes par an (__PERIODE__) &divide; logements de l'immeuble. Sur un petit immeuble, une seule vente fait beaucoup varier le taux : le <b>taux retenu</b> m&eacute;lange celui de l'immeuble et celui des copropri&eacute;t&eacute;s du quartier (d'autant plus que l'immeuble est petit).
+<b>Ventes attendues sur 12 mois</b> = taux retenu &times; logements &times; tendance du quartier (pr&eacute;vision de la carte). <b>Chance d'au moins une vente</b> = probabilit&eacute; qu'il y ait au moins une vente dans l'immeuble sur les 12 prochains mois.</div>
+</div>
+<div id="d-view">
+<div class="kp" id="d-kpi"></div>
+<h2>Quartier par quartier &mdash; DPE depuis le 1<sup>er</sup> janvier <span class="an-d"></span> (mise &agrave; jour : DPE jusqu'au <span class="dl-d"></span>)</h2>
+<table id="td"></table>
+<h2>Mois par mois &mdash; DPE r&eacute;els (et attendus)</h2>
+<div class="pvw"><table id="tdm"></table></div>
+<h2>DPE r&eacute;cents &agrave; traiter en priorit&eacute; <small style="font-weight:500;color:rgba(255,255,255,.45)">(<span class="j-d"></span> derniers jours &middot; cliquer pour voir sur la carte)</small></h2>
+<div class="filter-bar" style="padding-top:0"><div class="grp" id="d-pr"><span class="fl-label">Priorit&eacute; :</span><button class="fb ac" data-p="h">Haute</button><button class="fb" data-p="m">Haute et moyenne</button><button class="fb" data-p="a">Tous</button></div>
+<div class="grp" id="d-qf"><span class="fl-label">Quartier :</span><select id="d-q" style="background:rgba(255,255,255,.06);color:#e8e6e1;border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:4px 6px;font:11px 'DM Sans',sans-serif"><option value="-1">Tous</option></select></div></div>
+<table id="ta2"></table>
+<div class="note"><b>Comment c'est calcul&eacute;.</b> <b>DPE attendus</b> = ventes pr&eacute;vues du quartier &times; nombre de DPE par vente constat&eacute; dans le quartier en <span class="ans-d"></span> &times; saisonnalit&eacute; des DPE. Seuls les DPE individuels de logements comptent : les DPE d'immeubles entiers et les campagnes (8 DPE ou plus &agrave; la m&ecirc;me adresse le m&ecirc;me mois) sont &eacute;cart&eacute;s.
+<b>Statut</b> : &laquo; En avance &raquo; si le quartier a fait au moins 15 % de DPE de plus que l'attendu depuis janvier, &laquo; En retard &raquo; s'il en a fait au moins 15 % de moins.
+<b>Ventes corrig&eacute;es</b> = ventes pr&eacute;vues ajust&eacute;es &agrave; moiti&eacute; par l'avance ou le retard des DPE (la moyenne des deux m&eacute;thodes est la plus fiable d'apr&egrave;s le test 2023-2025).
+<b>Ventes en pr&eacute;paration</b> = DPE des 12 derniers mois &times; part des DPE du quartier suivis d'une vente du m&ecirc;me logement dans l'ann&eacute;e (mesur&eacute;e depuis 2022).
+<b>Priorit&eacute; d'un DPE</b> : selon le nombre de ventes d&eacute;j&agrave; enregistr&eacute;es &agrave; l'adresse depuis 2021 &mdash; haute &agrave; partir de 10 ventes, moyenne de 4 &agrave; 9. La &laquo; chance de vente &raquo; est la part des DPE pass&eacute;s dans des immeubles comparables qui ont &eacute;t&eacute; suivis d'une vente du m&ecirc;me logement dans les 12 mois. Un DPE peut aussi servir &agrave; une location.</div>
+</div>
+<div id="f-view">
+<div class="fpar">
+<div class="grp" id="f-sc"><span class="fl-label">Sc&eacute;nario :</span><button class="fb" data-s="p">Prudent</button><button class="fb ac" data-s="c">Central</button><button class="fb" data-s="d">Dynamique</button></div>
+<label>Taux d'honoraires moyen <input id="f-hon" type="text" inputmode="decimal"> % TTC</label>
+<label>Votre part de march&eacute; <input id="f-pm" type="text" inputmode="decimal"> %</label>
+<label>Objectif de part de march&eacute; <input id="f-obj" type="text" inputmode="decimal"> %</label>
+</div>
+<div class="kp" id="f-kpi"></div>
+<h2>Par quartier &mdash; ann&eacute;e <span class="an-f"></span> <small style="font-weight:500;color:rgba(255,255,255,.45)">(cliquer sur un quartier pour le voir sur la carte)</small></h2>
+<table id="tf"></table>
+<h2>Mois par mois &mdash; ville enti&egrave;re (date de signature de l'acte)</h2>
+<div class="pvw"><table id="tm"></table></div>
+<div class="note"><b>M&eacute;thode.</b> Ventes pr&eacute;vues = rythme annuel de chaque quartier (ventes DVF __PERIODE__, pond&eacute;r&eacute;es vers les ann&eacute;es r&eacute;centes), multipli&eacute; par le sc&eacute;nario choisi. Le sc&eacute;nario <b>Prudent</b> reprend la plus mauvaise ann&eacute;e observ&eacute;e, le sc&eacute;nario <b>Dynamique</b> la meilleure. La fourchette indique o&ugrave; tombera le r&eacute;sultat 8 fois sur 10 dans le sc&eacute;nario choisi.
+<b>Volume de transactions</b> = ventes pr&eacute;vues &times; prix moyen d'une vente dans le quartier (ventes d'un seul logement, __PRIXPER__, prix DVF hors frais d'acquisition). Les prix sont suppos&eacute;s stables.
+<b>Honoraires du march&eacute;</b> = volume &times; taux d'honoraires moyen : c'est ce que p&egrave;serait le march&eacute; si toutes les ventes passaient par une agence. En r&eacute;alit&eacute;, une partie se fait entre particuliers.
+<b>Votre CA</b> = honoraires du march&eacute; &times; votre part de march&eacute;. <b>Potentiel suppl&eacute;mentaire</b> = ce que rapporterait l'objectif de part de march&eacute;, moins votre CA actuel.
+<b>Attention &agrave; la part de march&eacute;.</b> Elle doit &ecirc;tre calcul&eacute;e sur la m&ecirc;me base : des ventes de logements anciens (appartements et maisons) &agrave; __VILLE__. Un outil qui compte aussi les parkings, caves, locaux ou plusieurs ann&eacute;es de transactions donne une part plus faible, ce qui sous-estime votre CA ici. Les param&egrave;tres sont m&eacute;moris&eacute;s dans ce navigateur uniquement.</div>
+</div>
+<div id="prev-view">
+<div class="filter-bar" style="padding-top:0"><div class="grp" id="pv-g"><span class="fl-label">Pas de temps :</span><button class="fb ac" data-g="m">Mois par mois</button><button class="fb" data-g="w">Semaine par semaine</button></div>
+<div class="grp" id="pv-b"><span class="fl-label">Date pr&eacute;vue :</span><button class="fb ac" data-b="0">Signature de l'acte</button><button class="fb" data-b="90" title="Les actes sont sign&eacute;s environ 3 mois apr&egrave;s le compromis">Compromis (estim&eacute;, 3 mois avant)</button></div></div>
+<div id="pv-say"></div>
+<div class="pvw"><table id="tp"></table></div>
+<h2>Adresses o&ugrave; une vente est la plus probable dans les 12 prochains mois</h2>
+<table id="ta"></table>
+<div class="note"><b>Comment lire.</b> Chaque case donne le nombre de ventes le plus probable (en gras) et la fourchette dans laquelle le r&eacute;sultat tombe 8 fois sur 10. Cliquer sur une case pour la phrase compl&egrave;te.
+<b>M&eacute;thode.</b> Rythme annuel de chaque quartier = moyenne des ventes 2021-2025, pond&eacute;r&eacute;e vers les ann&eacute;es r&eacute;centes (__POIDS__). R&eacute;partition dans l'ann&eacute;e = saisonnalit&eacute; observ&eacute;e sur la ville enti&egrave;re (dates de signature des actes, liss&eacute;es). Fourchettes = loi de comptage (Poisson avec sur-dispersion).
+<b>Fiabilit&eacute; mesur&eacute;e.</b> Mod&egrave;le cal&eacute; sur __BT_TRAIN__ puis compar&eacute; au r&eacute;el __BT_AN__ : __BT_PREV__ ventes pr&eacute;vues pour __BT_REEL__ r&eacute;elles sur la ville (__BT_ECART__) ; par quartier et par mois, &eacute;cart moyen de __BT_MAE_M__ vente pour __BT_MOY_M__ ventes r&eacute;elles en moyenne ; par quartier et par semaine, &eacute;cart moyen de __BT_MAE_W__ vente pour __BT_MOY_W__ vente r&eacute;elle en moyenne. Autrement dit : le mois par quartier donne un ordre de grandeur utile, la semaine par quartier rel&egrave;ve surtout du hasard et doit se lire comme une probabilit&eacute;.
+<b>Limites.</b> Les ventes post&eacute;rieures au __FIN__ ne sont pas encore publi&eacute;es dans DVF : la pr&eacute;vision suppose un march&eacute; proche des derni&egrave;res ann&eacute;es connues et ne tient compte ni des taux de cr&eacute;dit ni des programmes neufs. Ce sont des ventes de logements anciens, toutes agences et particuliers confondus. Une probabilit&eacute; par adresse refl&egrave;te surtout la taille de l'immeuble : elle ne d&eacute;signe pas un vendeur.</div></div>
+<div id="rue-view"><input id="rq" type="search" placeholder="Rechercher une rue..."><table id="tr"></table><div class="note">Ventes de logements par rue sur la p&eacute;riode et le type de bien s&eacute;lectionn&eacute;s. Le taux de rotation n'est pas calculable &agrave; la rue (le nombre de logements par rue n'est pas publi&eacute;) : la colonne &laquo; Ventes / an &raquo; donne le rythme du march&eacute;. Seules les rues ayant connu au moins une vente depuis 2021 apparaissent. Cliquer sur une rue pour l'afficher sur la carte.</div></div>
+<div id="list-view"><table id="tb"></table>
+<div class="note"><b>M&eacute;thode.</b> Taux de rotation = nombre de logements vendus sur la p&eacute;riode, ramen&eacute; &agrave; une ann&eacute;e, divis&eacute; par le nombre de logements du quartier.
+<b>Ventes</b> : base DVF g&eacute;olocalis&eacute;e (DGFiP / Etalab), ventes d'appartements et de maisons du __DEBUT__ au __FIN__. Sont exclues les ventes en VEFA (neuf), les &eacute;changes, les adjudications et les ventes en bloc de 6 logements ou plus (__BLOCM__ actes, __BLOC__ logements).
+<b>Parc</b> : nombre de logements par IRIS au recensement INSEE 2021 (r&eacute;sidences principales, secondaires et logements vacants). Les immeubles livr&eacute;s depuis 2021 ne sont pas dans le parc : le taux des quartiers qui ont beaucoup construit est l&eacute;g&egrave;rement surestim&eacute;.
+<b>Hors HLM</b> : parc total moins les r&eacute;sidences principales HLM (part INSEE appliqu&eacute;e aux logements occup&eacute;s) ; c'est une estimation du parc r&eacute;ellement &laquo; vendable &raquo;.
+<b>Prix m&eacute;dian au m&sup2;</b> : ventes d'un seul logement, surface b&acirc;tie DVF (d&eacute;pendances incluses dans le prix), donn&eacute; &agrave; titre indicatif.
+Le filtre Appartements / Maisons compte les ventes du type choisi mais les rapporte au parc total du quartier. Les communes limitrophes (__VOISINS__) sont affich&eacute;es pour le rep&eacute;rage uniquement, sans donn&eacute;es. Le bouton &laquo; Noms des rues &raquo; affiche un trac&eacute; sch&eacute;matique des rues reconstitu&eacute; &agrave; partir des adresses (DVF et DPE) : il est activ&eacute; d'office quand aucun fond de plan ne se charge. Contours IRIS simplifi&eacute;s. Fond de carte : Esri World Street Map, comme les cartes DPE (Plan IGN et OpenStreetMap en option). Carte g&eacute;n&eacute;r&eacute;e le __GEN__.</div></div>
+<script>
+var S=/*S*/;
+var ST=/*ST*/;
+var VO=/*VO*/;
+var RU=/*RU*/;
+var DS=/*DS*/;
+var IM=/*IM*/;
+var IMS=/*IMS*/;
+var PV=/*PV*/;
+var Z=/*Z*/;
+var YEARS=/*YEARS*/;var YF=/*YF*/;var PERIODE='__PERIODE__';
+function ylab(y){return YF[y]<.99?y+' (partiel)':String(y)}
+var BINS=[1.5,2,2.5,3,3.5,4];
+var PALS={bleu:['Bleu-vert',['#ffffd9','#e6f5b5','#b9e3b6','#78cbbc','#3fa9c2','#2577b5','#21409a']],violet:['Violet',['#fdf1f4','#f8d2df','#f0a8cc','#de78bb','#bd4ba6','#8c2c92','#591b74']],vert:['Vert',['#f7fcdc','#dcf1b4','#b3df94','#7fc77d','#4aaa69','#24854f','#0f5c3a']],or:['Or',['#fbf6e6','#f2e4ba','#e6cd88','#d3b15c','#b8913e','#8e6c2a','#60471a']],orange:['Orange',['#fff1c9','#ffd98a','#ffb966','#f9924f','#ea6a45','#cf4040','#a3264a']]};
+var palK='bleu';try{var pk=localStorage.getItem('rot_pal');if(pk&&PALS[pk])palK=pk}catch(e){}
+var PAL=PALS[palK][1];
+function colB(r,bins){for(var i=0;i<bins.length;i++){if(r<bins[i])return PAL[i]}return PAL[PAL.length-1]}
+function col(r){return colB(r,BINS)}
+var F={v:'h',ind:'v',sc:'c',hon:PV.hon_def,pm:PV.pm_def,obj:PV.obj_def};try{var fs=JSON.parse(localStorage.getItem('rot_f')||'{}');['sc','hon','pm','obj'].forEach(function(k){if(fs[k]!==undefined&&fs[k]!==null&&fs[k]!=='')F[k]=fs[k]})}catch(e){}
+function fsave(){try{localStorage.setItem('rot_f',JSON.stringify({sc:F.sc,hon:F.hon,pm:F.pm,obj:F.obj}))}catch(e){}}
+function eur(x){if(x>=1e6)return fr(x/1e6,x>=1e7?1:2)+' M&euro;';if(x>=1e3)return fr(x/1e3,0)+' k&euro;';return fr(x,0)+' &euro;'}
+function scf(){return F.sc==='p'?PV.sc.p:F.sc==='d'?PV.sc.d:1}
+function fz(i){var z=Z[i],v=PV.R[i]*scf(),pr=PV.prix[i],vol=v*pr,hon=vol*F.hon/100;return{v:v,lo:qt(v,1.6,.1),hi:qt(v,1.6,.9),rot:v/z.lg*100,prix:pr,vol:vol,hon:hon,nv:v*F.pm/100,ca:hon*F.pm/100,cao:hon*F.obj/100,gap:hon*(F.obj-F.pm)/100}}
+function zv(z){if(F.v==='m')return z.med;if(F.v==='d')return dz(z.i).e;if(F.v!=='p')return z.rate;var f=fz(z.i);return F.ind==='hon'?f.hon:F.ind==='ca'?f.ca:F.ind==='rot'?f.rot:f.v}
+function zbins(){if(F.v==='m'){var a=Z.map(function(z){return z.med}).filter(function(x){return x>0}).sort(function(x,y){return x-y});if(!a.length)return[1,2,3,4,5,6];var b=[];for(var k=1;k<PAL.length;k++)b.push(Math.round(a[Math.min(a.length-1,Math.floor(a.length*k/PAL.length))]/50)*50);return b}if(F.v==='d')return[-30,-15,-5,5,15,30];if(F.v!=='p')return BINS;var a=Z.map(zv),mn=Math.min.apply(null,a),mx=Math.max.apply(null,a),b=[];for(var k=1;k<PAL.length;k++)b.push(mn+(mx-mn)*k/PAL.length);return b}
+function zfmt(x){if(F.v==='m')return x?fr(x)+' &euro;/m&sup2;':'n/c';if(F.v==='d')return(x>=0?'+':'\u2212')+fr(Math.abs(Math.round(x)))+' %';if(F.v!=='p')return fr(x,1)+' %';if(F.ind==='hon'||F.ind==='ca')return eur(x);if(F.ind==='rot')return fr(x,1)+' %';return fr(Math.round(x))+' ventes'}
+function ltitle(){if(F.v==='m')return'Prix m\u00e9dian au m\u00b2 '+(cur.y||'')+(cur.t==='A'?' \u00b7 appartements':cur.t==='M'?' \u00b7 maisons':'');if(F.v==='d')return'DPE '+DS.an+' par rapport \u00e0 l\u2019attendu';if(F.v!=='p')return'Taux de rotation annuel';return({v:'Ventes pr\u00e9vues ',hon:'Honoraires du march\u00e9 ',ca:'Votre chiffre d\u2019affaires ',rot:'Taux de rotation pr\u00e9vu '})[F.ind]+PV.an}
+function lticks(b){return b.map(function(x){if(F.v==='m')return fr(x);if(F.v==='d')return(x>0?'+':'')+x;if(F.v!=='p'||F.ind==='rot')return fr(x,1);if(F.ind==='hon'||F.ind==='ca')return x>=1e6?fr(x/1e6,1)+'M':fr(x/1e3,0)+'k';return fr(Math.round(x))})}
+function fr(n,d){return n.toLocaleString('fr-FR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+function qq(a,p){if(!a.length)return 0;var b=a.slice().sort(function(x,y){return x-y});return Math.round(b[Math.min(b.length-1,Math.floor((b.length-1)*p+.5))]/10)*10}
+function med(a){if(!a.length)return 0;a.sort(function(x,y){return x-y});var m=a.length>>1;return a.length%2?a[m]:Math.round((a[m-1]+a[m])/2)}
+var cur={y:YEARS[YEARS.length-1],t:'all',b:'tot',p:1};
+var map=L.map('map',{center:[__CLAT__,__CLON__],zoom:14,minZoom:12,maxZoom:19,zoomSnap:.25,zoomDelta:.5});
+var AT='DVF DGFiP | INSEE RP 2021';
+var tiles={ign:L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{attribution:'IGN-F / G&eacute;oplateforme | '+AT,maxZoom:19,maxNativeZoom:19}),
+osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap | '+AT,maxZoom:19}),
+streets:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri | '+AT,maxZoom:19}),
+sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri | '+AT,maxZoom:19})};
+var curTile='streets';tiles.streets.addTo(map);
+function setTile(t){map.removeLayer(tiles[curTile]);curTile=t;tiles[t].addTo(map);document.querySelectorAll('.ts').forEach(function(b){b.classList.toggle('ac',b.dataset.t===t)});
+map.getPane('zones').style.mixBlendMode=t==='sat'?'normal':'multiply';restyle()}
+var tErr={ign:0,osm:0,streets:0},tOk={};tiles.streets.on('tileerror',function(){if(++tErr.streets===4&&!tOk.streets&&curTile==='streets')setTile('ign')});['ign','osm','streets','sat'].forEach(function(k){tiles[k].on('tileerror',function(){if(!tOk.ign&&!tOk.osm&&!tOk.streets&&!tOk.sat)document.getElementById('tmsg').style.display='block'});tiles[k].on('tileload',function(){tOk[k]=1;document.getElementById('tmsg').style.display='none'})});var autoOff=false;['ign','osm','streets'].forEach(function(k){tiles[k].on('tileload',function(){tOk[k]=1;if(!autoOff){autoOff=true;if(window.ruesReady)setRues(0);else window.ruesOff=1}})});
+tiles.ign.on('tileerror',function(){if(++tErr.ign===4&&!tOk.ign&&curTile==='ign')setTile('osm')});
+document.getElementById('tsw').addEventListener('click',function(e){if(e.target.classList.contains('ts'))setTile(e.target.dataset.t)});
+map.createPane('zones');map.getPane('zones').style.zIndex=350;map.createPane('edges');map.getPane('edges').style.zIndex=360;map.getPane('edges').style.pointerEvents='none';
+map.createPane('roads');map.getPane('roads').style.zIndex=355;map.getPane('roads').style.pointerEvents='none';map.createPane('rlab');map.getPane('rlab').style.zIndex=640;map.getPane('rlab').style.pointerEvents='none';map.createPane('ctx');map.getPane('ctx').style.zIndex=340;map.getPane('ctx').style.pointerEvents='none';map.createPane('labels');map.getPane('labels').style.zIndex=650;map.getPane('labels').style.pointerEvents='none';
+function centroid(g){var r=g[0][0],a=0,cx=0,cy=0;for(var i=0,j=r.length-1;i<r.length;j=i++){var f=r[j][0]*r[i][1]-r[i][0]*r[j][1];a+=f;cx+=(r[j][0]+r[i][0])*f;cy+=(r[j][1]+r[i][1])*f}return[cy/(3*a),cx/(3*a)]}
+Z.forEach(function(z,i){z.i=i;
+z.ll=z.g.map(function(p){return p.map(function(r){return r.map(function(c){return[c[1],c[0]]})})});
+z.ctr=centroid(z.g);
+z.poly=L.polygon(z.ll,{pane:'zones',stroke:false,fillOpacity:.8}).addTo(map);z.edge=L.polygon(z.ll,{pane:'edges',fill:false,color:'#fff',weight:3.5,opacity:.95,interactive:false,lineJoin:'round'}).addTo(map);
+z.poly.on('click',function(e){L.popup({maxWidth:300}).setLatLng(e.latlng).setContent(zonePop(z)).openOn(map)});
+z.poly.on('mouseover',function(){z.edge.setStyle({color:'#1a2744',weight:4}).bringToFront()});z.poly.on('mouseout',function(){z.edge.setStyle({color:'#fff',weight:3.5})});
+z.lab=L.marker(z.ctr,{pane:'labels',interactive:false,icon:L.divIcon({className:'',html:'',iconSize:[0,0]})}).addTo(map);
+});
+var VL=VO.N.map(function(v){var ll=v.g.map(function(p){return p.map(function(r){return r.map(function(c){return[c[1],c[0]]})})});
+var po=L.polygon(ll,{pane:'ctx',interactive:false,color:'#7d8597',weight:1.5,dashArray:'5 5',fillColor:'#f3f4f7',fillOpacity:.72}).addTo(map);
+L.marker(v.lp,{pane:'labels',interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:'<div class="vname">'+esc(v.n)+'<small>hors p&eacute;rim&egrave;tre</small></div>'})}).addTo(map);return po});
+L.polygon(VO.M,{pane:'edges',interactive:false,fill:false,color:'#1a2744',weight:3,opacity:.9}).addTo(map);
+function restyle(){var zm=map.getZoom(),sat=curTile==='sat';var o=sat?(zm>=17?.3:.55):(zm>=17.5?.5:zm>=16.5?.62:.75);if(F.v==='i')o=o*.3;Z.forEach(function(z){z.poly.setStyle({fillOpacity:o})})}
+map.on('zoomend',restyle);
+var bounds=L.featureGroup(Z.map(function(z){return z.poly})).getBounds();var fitted=false;
+function fitCity(){var el=document.getElementById('map');if(el.clientWidth<50||el.clientHeight<50)return;map.invalidateSize();if(fitted)return;fitted=true;map.fitBounds(bounds.pad(.16),{animate:false});if(typeof placeRues==='function')placeRues();if(!(map.getZoom()>=12))map.setView([__CLAT__,__CLON__],14,{animate:false})}
+fitCity();window.addEventListener('load',fitCity);window.addEventListener('resize',fitCity);
+if(window.ResizeObserver)new ResizeObserver(fitCity).observe(document.getElementById('map'));
+[200,800,2000].forEach(function(t){setTimeout(fitCity,t)});
+var cl=L.markerClusterGroup({maxClusterRadius:45,disableClusteringAtZoom:18,showCoverageOnHover:false,chunkedLoading:true,
+iconCreateFunction:function(c){var nn=c.getChildCount();var sz=nn<30?34:nn<100?40:nn<500?48:54;
+return L.divIcon({html:'<div style="background:#1a2744;width:'+sz+'px;height:'+sz+'px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:'+(sz<40?11:13)+'px;border:2px solid rgba(255,255,255,.6);box-shadow:0 2px 8px rgba(0,0,0,.4)">'+nn+'</div>',className:'',iconSize:[sz,sz]})}});
+var ic={A:L.divIcon({className:'',html:'<div style="width:12px;height:12px;background:#1a2744;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.5)"></div>',iconSize:[11,11],iconAnchor:[5,5]}),
+M:L.divIcon({className:'',html:'<div style="width:11px;height:11px;background:#2a8f6d;border:2px solid #fff;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.5)"></div>',iconSize:[11,11],iconAnchor:[5,5]})};
+function dfr(n){var s=String(n);return s.slice(6)+'/'+s.slice(4,6)+'/'+s.slice(0,4)}
+function ptPop(r){var h='<div class="pt">'+esc(r[8])+'</div><div class="pk">'+esc(Z[r[9]].name)+'</div>';
+h+='<div class="pr">'+(r[6]?fr(r[6])+' &euro;':'Prix N/C')+'</div><div class="pg">';
+h+='<span class="pk">Vendu le</span><span>'+dfr(r[2])+'</span>';
+h+='<span class="pk">Bien</span><span>'+(r[3]==='A'?'Appartement':'Maison')+(r[5]?' '+r[5]+' p.':'')+'</span>';
+h+='<span class="pk">Surface</span><span>'+(r[4]?r[4]+' m&sup2;':'N/C')+'</span>';
+if(r[7])h+='<span class="pk">Prix au m&sup2;</span><span>'+fr(r[7])+' &euro;</span>';
+h+='</div><div style="margin-top:6px"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent(r[8]+' __CP__ __VILLE__')+'">Google Maps</a> &middot; <a target="_blank" rel="noopener" href="https://maps.google.com/maps?q=&layer=c&cbll='+r[0]+','+r[1]+'">Street View</a></div>';return h}
+var MK=S.map(function(r){var m=L.marker([r[0],r[1]],{icon:ic[r[3]]});m.bindPopup(function(){return ptPop(r)},{maxWidth:280});m.r=r;return m});
+function nYears(){return cur.y?YF[cur.y]:YEARS.reduce(function(s,y){return s+YF[y]},0)}
+function base(z){return cur.b==='priv'?z.lg-z.hlm:z.lg}
+function compute(){
+Z.forEach(function(z){z.n=0;z.by={};z.pmy={};YEARS.forEach(function(y){z.by[y]=0;z.pmy[y]=[]});z.pm=[]});
+var shown=[];
+S.forEach(function(r,i){var y=Math.floor(r[2]/10000);if(cur.t!=='all'&&r[3]!==cur.t)return;var z=Z[r[9]];z.by[y]++;if(r[7])z.pmy[y].push(r[7]);if(cur.y&&y!==cur.y)return;z.n++;if(r[7])z.pm.push(r[7]);shown.push(MK[i])});
+var tn=0,tb=0,all=[];
+Z.forEach(function(z){z.rate=z.n/nYears()/base(z)*100;z.med=med(z.pm);z.npm=z.pm.length;z.q1=qq(z.pm,.25);z.q3=qq(z.pm,.75);all=all.concat(z.pm);tn+=z.n;tb+=base(z)});
+return{n:tn,b:tb,rate:tn/nYears()/tb*100,med:med(all),shown:shown}}
+function zonePop(z){if(F.v==='d')return zonePopD(z);if(F.v==='p')return zonePopF(z);var mx=Math.max.apply(null,YEARS.map(function(y){return z.by[y]}))||1;
+var h='<div class="pt">'+esc(z.name)+'</div><div class="pk">IRIS '+z.c+'</div><div class="pr">'+fr(z.rate,2)+' % <small style="font-size:11px;color:rgba(255,255,255,.55);font-weight:500">par an</small></div>';
+h+='<div class="pk">'+(z.rate>0?'1 logement sur '+Math.round(100/z.rate)+' vendu chaque ann&eacute;e':'')+'</div><div class="pg">';
+h+='<span class="pk">Ventes ('+(cur.y?ylab(cur.y):PERIODE)+')</span><span>'+z.n+'</span>';
+h+='<span class="pk">Parc de logements</span><span>'+fr(z.lg)+'</span>';
+h+='<span class="pk">dont HLM (estim&eacute;)</span><span>'+fr(z.hlm)+'</span>';
+h+='<span class="pk">Locataires</span><span>'+fr(z.loc,0)+' %</span>';
+h+='<span class="pk">Logements vacants</span><span>'+fr(z.vac,1)+' %</span>';
+if(z.med){h+='<span class="pk">Prix m&eacute;dian au m&sup2;</span><span><b>'+fr(z.med)+' &euro;</b></span>';h+='<span class="pk">La moiti&eacute; des ventes entre</span><span>'+fr(z.q1)+' et '+fr(z.q3)+' &euro;</span>';h+='<span class="pk">Ventes avec prix au m&sup2;</span><span>'+z.npm+'</span>';var yy=YEARS.slice(-2),m0=med(z.pmy[yy[0]].slice()),m1=med(z.pmy[yy[1]].slice());if(m0&&m1)h+='<span class="pk">Prix m&sup2; '+yy[0]+' &rarr; '+yy[1]+'</span><span>'+fr(m0)+' &rarr; '+fr(m1)+' &euro; ('+(m1>=m0?'+':'&minus;')+fr(Math.abs((m1/m0-1)*100),1)+' %)</span>'}
+h+='</div><div class="yb">'+YEARS.map(function(y){return'<div style="height:'+Math.round(z.by[y]/mx*100)+'%;opacity:'+(cur.y&&cur.y!==y?.35:1)+'"><span>'+z.by[y]+'</span></div>'}).join('')+'</div><div class="yl">'+YEARS.map(function(y){return'<span>'+y+'</span>'}).join('')+'</div>';return h}
+var sortK='rate',sortD=-1;
+function render(){var T=compute();var ZB=zbins();
+Z.forEach(function(z){var zz=zv(z),cc=colB(zz,ZB);z.poly.setStyle({fillColor:cc});
+z.lab.setIcon(L.divIcon({className:'',iconSize:[0,0],html:'<div class="zname">'+esc(z.name)+'</div><div class="zlab"><i style="background:'+cc+'"></i>'+zfmt(zz)+'</div>'}))});updLegend(ZB);renderRues();if(window.ruesReady)placeRues();
+cl.clearLayers();if(cur.p&&F.v!=='i'){cl.addLayers(T.shown);if(!map.hasLayer(cl))map.addLayer(cl)}else if(map.hasLayer(cl))map.removeLayer(cl);
+document.getElementById('k-rate').textContent=fr(T.rate,2)+' %';document.getElementById('k-n').textContent=fr(T.n);document.getElementById('k-inv').textContent=T.rate>0?Math.round(100/T.rate):'-';
+var cols=[['name','Quartier (IRIS)'],['rate','Taux de rotation / an'],['n','Ventes'],['lg','Parc logements'],['hlm','dont HLM (est.)'],['loc','Locataires'],['vac','Vacants'],['med','Prix m&eacute;dian / m&sup2;']];
+var rows=Z.slice().sort(function(a,b){var x=a[sortK],y=b[sortK];return(x<y?-1:x>y?1:0)*sortD});
+var mxr=Math.max.apply(null,Z.map(function(z){return z.rate}))||1;
+var h='<tr>'+cols.map(function(c){return'<th data-k="'+c[0]+'" class="'+(c[0]===sortK?'so':'')+'">'+c[1]+(c[0]===sortK?(sortD<0?' &#9660;':' &#9650;'):'')+'</th>'}).join('')+'</tr>';
+rows.forEach(function(z){h+='<tr class="zr" data-c="'+z.c+'"><td><span class="sw" style="background:'+col(z.rate)+'"></span>'+esc(z.name)+'</td><td><b>'+fr(z.rate,2)+' %</b><span class="bar" style="width:'+Math.round(z.rate/mxr*70)+'px;background:'+col(z.rate)+'"></span></td><td>'+z.n+'</td><td>'+fr(z.lg)+'</td><td>'+fr(z.hlm)+'</td><td>'+fr(z.loc,0)+' %</td><td>'+fr(z.vac,1)+' %</td><td>'+(z.med?fr(z.med)+' &euro;':'-')+'</td></tr>'});
+h+='<tr class="tot"><td>__VILLE__</td><td>'+fr(T.rate,2)+' %</td><td>'+fr(T.n)+'</td><td>'+fr(Z.reduce(function(s,z){return s+z.lg},0))+'</td><td>'+fr(Z.reduce(function(s,z){return s+z.hlm},0))+'</td><td></td><td></td><td>'+(T.med?fr(T.med)+' &euro;':'-')+'</td></tr>';
+document.getElementById('tb').innerHTML=h}
+Z.forEach(function(z){z.name=z.n;});
+document.getElementById('tb').addEventListener('click',function(e){var th=e.target.closest('th');if(th){var k=th.dataset.k;if(k===sortK)sortD=-sortD;else{sortK=k;sortD=k==='name'?1:-1}render();return}
+var tr=e.target.closest('tr.zr');if(tr){var z=Z.filter(function(q){return q.c===tr.dataset.c})[0];show('carte');map.fitBounds(z.poly.getBounds(),{padding:[60,60]});L.popup({maxWidth:300}).setLatLng(z.ctr).setContent(zonePop(z)).openOn(map)}});
+function grp(id,key,attr,num){document.getElementById(id).addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;
+if(key==='p'){cur.p=cur.p?0:1;b.classList.toggle('ac',!!cur.p);b.textContent=cur.p?'Masquer les ventes (points)':'Afficher les ventes (points)';render();return}
+this.querySelectorAll('.fb').forEach(function(x){x.classList.remove('ac')});b.classList.add('ac');cur[key]=num?parseInt(b.dataset[attr],10):b.dataset[attr];render()})}
+YEARS.slice(-2).reverse().forEach(function(y){var b=document.createElement('button');b.className='fb'+(y===cur.y?' ac':'');b.dataset.y=y;b.textContent=ylab(y);document.getElementById('g-per').appendChild(b)});grp('g-per','y','y',true);grp('g-type','t','t');grp('g-base','b','b');grp('g-pts','p','p');
+function show(v){document.getElementById('mapwrap').style.display=v==='carte'?'flex':'none';document.getElementById('list-view').style.display=v==='liste'?'block':'none';document.getElementById('rue-view').style.display=v==='rue'?'block':'none';document.getElementById('prev-view').style.display=v==='prev'?'block':'none';document.getElementById('f-view').style.display=v==='f'?'block':'none';document.getElementById('d-view').style.display=v==='d'?'block':'none';document.getElementById('im-view').style.display=v==='im'?'block':'none';
+['carte','liste','rue','prev','f','d','im'].forEach(function(k){document.getElementById('vtab-'+k).classList.toggle('ac',v===k)});if(v==='carte')map.invalidateSize()}
+document.getElementById('vtab-rue').addEventListener('click',function(){show('rue')});document.getElementById('vtab-prev').addEventListener('click',function(){show('prev');renderPrev()});
+document.getElementById('vtab-carte').addEventListener('click',function(){show('carte')});document.getElementById('vtab-liste').addEventListener('click',function(){show('liste')});
+// ---- Rues integrees au fichier (traces reconstitues a partir des adresses) ----
+var showRues=1;var roadG=L.layerGroup().addTo(map);var RL=[];
+RU.forEach(function(r){var w=r[3]?7:4;if(r[2]>25){r.line=L.polyline(r[1],{pane:'roads',color:'#fff',weight:w,opacity:.6,lineCap:'round',lineJoin:'round',interactive:false}).addTo(roadG)}
+var el=document.createElement('div');el.className='rlab'+(r[3]?' mj':'');el.textContent=r[0];map.getPane('rlab').appendChild(el);r.el=el;r.w=0});
+var ruesReady=true;
+function placeRues(){if(!window.ruesReady)return;if(!showRues){RU.forEach(function(r){r.el.style.display='none'});document.querySelectorAll('.zname').forEach(function(e){e.style.display=''});return}
+var zm=map.getZoom(),used=[];
+document.querySelectorAll('.zname').forEach(function(e){e.style.display=''});
+Z.forEach(function(z){var c=map.latLngToLayerPoint(z.ctr),hw=Math.max(40,z.name.length*4+10);used.push([c.x-hw,c.y-44,c.x+hw,c.y+14])});
+VO.N.forEach(function(v){var c=map.latLngToLayerPoint(v.lp);used.push([c.x-70,c.y-16,c.x+70,c.y+16])});
+var FR=[.5,.32,.68,.2,.8,.1,.9];
+RU.forEach(function(r){var el=r.el;if(!r.w){el.style.display='block';r.w=el.offsetWidth||(r[0].length*6);r.h=el.offsetHeight||13}
+var P=r[1].map(function(c){return map.latLngToLayerPoint(c)});var tot=0,seg=[];for(var i=1;i<P.length;i++){var d=P[i].distanceTo(P[i-1]);seg.push(d);tot+=d}
+if(r.line)r.line.setStyle({weight:(r[3]?7:4)*Math.pow(2,Math.max(-1,Math.min(3,zm-15.25)))*.9});
+var w=r.w,h=r.h;if(zm<14.5){el.style.display='none';return}
+var best=null;
+for(var fi=0;fi<FR.length&&!best;fi++){if(fi>0&&tot<w*1.15)break;
+var half=tot*FR[fi],acc=0,k=0;while(k<seg.length-1&&acc+seg[k]<half){acc+=seg[k];k++}
+var a=P[k],b=P[k+1],f=seg[k]?(half-acc)/seg[k]:.5;var cx=a.x+(b.x-a.x)*f,cy=a.y+(b.y-a.y)*f;
+var i0=Math.max(0,k-1),i1=Math.min(P.length-1,k+2);var ang=Math.atan2(P[i1].y-P[i0].y,P[i1].x-P[i0].x);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;
+var co=Math.cos(ang),si=Math.sin(ang);
+var n=Math.max(1,Math.round(w/h/1.4)),bx=[];for(var j=0;j<n;j++){var t=(j+.5)/n-.5;var px=cx+t*w*co,py=cy+t*w*si;bx.push([px-h*.62,py-h*.42,px+h*.62,py+h*.42])}
+var hit=false;for(var u=0;u<used.length&&!hit;u++){var q=used[u];for(var j=0;j<bx.length;j++){var c=bx[j];if(c[0]<q[2]&&c[2]>q[0]&&c[1]<q[3]&&c[3]>q[1]){hit=true;break}}}
+if(!hit||zm>=18)best={cx:cx,cy:cy,ang:ang,co:co,si:si,bx:bx}}
+if(!best){el.style.display='none';return}
+best.bx.forEach(function(c){used.push(c)});
+el.style.display='block';var ox=best.cx-(w/2)*best.co+(h/2)*best.si,oy=best.cy-(w/2)*best.si-(h/2)*best.co;el.style.transform='translate('+ox.toFixed(1)+'px,'+oy.toFixed(1)+'px) rotate('+best.ang.toFixed(4)+'rad)'})}
+map.on('zoomend viewreset',placeRues);map.on('zoomanim',function(){RU.forEach(function(r){r.el.style.display='none'})});
+function setRues(v){if(!window.ruesReady)return;showRues=v;if(v){if(!map.hasLayer(roadG))map.addLayer(roadG)}else if(map.hasLayer(roadG))map.removeLayer(roadG);var b=document.querySelector('#g-rues .fb');b.classList.toggle('ac',!!v);placeRues()}
+document.getElementById('g-rues').addEventListener('click',function(e){if(e.target.closest('.fb'))setRues(showRues?0:1)});
+var lg=L.control({position:'bottomright'});lg.onAdd=function(){var d=L.DomUtil.create('div','legend');
+var h='<div id="lg-top"></div>';
+h+='<div style="margin-top:6px;color:rgba(255,255,255,.6)"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#1a2744;border:2px solid #fff;box-shadow:0 0 0 1px #c5c9d3;margin-right:5px;vertical-align:-1px"></span>appartement <span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#2a8f6d;border:2px solid #fff;box-shadow:0 0 0 1px #c5c9d3;margin:0 5px 0 8px;vertical-align:-1px"></span>maison</div>';d.innerHTML=h;return d};lg.addTo(map);
+function updLegend(b){var e=document.getElementById('lg-top');if(!e)return;b=b||zbins();if(F.v==='i'&&IM){e.innerHTML='<b>Taux de rotation de l\u2019immeuble (retenu)</b><div class="ramp">'+PAL.map(function(c){return'<i style="background:'+c+'"></i>'}).join('')+'</div><div class="tk">'+IMB.map(function(t){return'<span>'+fr(t,1)+'</span>'}).join('')+'<span></span></div><div class="hint">% des logements de l\u2019immeuble vendus chaque ann&eacute;e. Taille du rond : nombre de logements. Copropri&eacute;t&eacute;s uniquement.</div>';return}var hint=F.v==='m'?'Prix m\u00e9dian au m\u00b2 des ventes d\u2019un seul logement, pour la p\u00e9riode et le type de bien choisis. Cliquez sur un quartier pour la fourchette et l\u2019\u00e9volution.':F.v==='d'?'En % : DPE depuis janvier par rapport \u00e0 l\u2019attendu. Losanges : DPE r\u00e9cents prioritaires (orange : haute, clair : moyenne).':F.v!=='p'?'% des logements du quartier vendus chaque ann&eacute;e. Zoomez pour lire le nom de toutes les rues.':'Pr&eacute;vision '+PV.an+', sc&eacute;nario '+({p:'prudent',c:'central',d:'dynamique'})[F.sc]+'. Param&egrave;tres dans l\'onglet Pr&eacute;visionnel.';
+e.innerHTML='<b>'+ltitle()+'</b><div class="ramp" id="ramp">'+PAL.map(function(c){return'<i style="background:'+c+'"></i>'}).join('')+'</div><div class="tk">'+lticks(b).map(function(t){return'<span>'+t+'</span>'}).join('')+'<span></span></div><div class="hint">'+hint+'</div>'}
+updLegend();
+var rSort='n',rDir=-1,rq='';
+function renderRues(){var A=ST.map(function(n,i){return{name:n,n:0,pm:[],last:0,zc:{}}});
+S.forEach(function(r){var y=Math.floor(r[2]/10000);if(cur.t!=='all'&&r[3]!==cur.t)return;if(cur.y&&y!==cur.y)return;var a=A[r[10]];a.n++;if(r[7])a.pm.push(r[7]);if(r[2]>a.last)a.last=r[2];a.zc[r[9]]=(a.zc[r[9]]||0)+1});
+A.forEach(function(a,i){a.i=i;a.med=med(a.pm);a.pa=a.n/nYears();var b=-1,bm=0;for(var k in a.zc){if(a.zc[k]>bm){bm=a.zc[k];b=k}}a.q=b<0?'':Z[b].name});
+var q=rq.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+var R=A.filter(function(a){return a.n>0&&(!q||a.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').indexOf(q)>=0)}).sort(function(a,b){var x=a[rSort],y=b[rSort];return(x<y?-1:x>y?1:0)*rDir});
+var cols=[['name','Rue'],['q','Quartier principal'],['n','Ventes'],['pa','Ventes / an'],['med','Prix m&eacute;dian / m&sup2;'],['last','Derni&egrave;re vente']];
+var mx=Math.max.apply(null,R.map(function(a){return a.n}))||1;
+var h='<tr>'+cols.map(function(c){return'<th data-k="'+c[0]+'" class="'+(c[0]===rSort?'so':'')+'"'+(c[0]==='q'?' style="text-align:left"':'')+'>'+c[1]+(c[0]===rSort?(rDir<0?' &#9660;':' &#9650;'):'')+'</th>'}).join('')+'</tr>';
+R.forEach(function(a){h+='<tr class="zr" data-i="'+a.i+'"><td>'+esc(a.name)+'</td><td style="text-align:left;color:rgba(255,255,255,.55)">'+esc(a.q)+'</td><td><b>'+a.n+'</b><span class="bar" style="width:'+Math.round(a.n/mx*70)+'px;background:#e07c4f"></span></td><td>'+fr(a.pa,1)+'</td><td>'+(a.med?fr(a.med)+' &euro;':'-')+'</td><td>'+(a.last?dfr(a.last):'-')+'</td></tr>'});
+h+='<tr class="tot"><td>'+R.length+' rues</td><td></td><td>'+fr(R.reduce(function(s,a){return s+a.n},0))+'</td><td></td><td></td><td></td></tr>';
+document.getElementById('tr').innerHTML=h}
+document.getElementById('rq').addEventListener('input',function(){rq=this.value;renderRues()});
+document.getElementById('tr').addEventListener('click',function(e){var th=e.target.closest('th');if(th){var k=th.dataset.k;if(k===rSort)rDir=-rDir;else{rSort=k;rDir=(k==='name'||k==='q')?1:-1}renderRues();return}
+var tr=e.target.closest('tr.zr');if(!tr)return;var i=+tr.dataset.i;var pts=S.filter(function(r){return r[10]===i}).map(function(r){return[r[0],r[1]]});if(!pts.length)return;
+show('carte');if(!cur.p){cur.p=1;var b=document.querySelector('#g-pts .fb');b.classList.add('ac');b.textContent='Masquer les ventes (points)';render()}
+map.fitBounds(L.latLngBounds(pts).pad(.25),{maxZoom:18})});
+// ---------------- Previsionnel annuel ----------------
+document.querySelectorAll('.an-f').forEach(function(e){e.textContent=PV.an});
+function zonePopF(z){var f=fz(z.i);var h='<div class="pt">'+esc(z.name)+'</div><div class="pk">Pr&eacute;vision '+PV.an+' &middot; sc&eacute;nario '+({p:'prudent',c:'central',d:'dynamique'})[F.sc]+'</div>';
+h+='<div class="pr">'+Math.round(f.v)+' ventes</div><div class="pk">fourchette '+f.lo+' &agrave; '+f.hi+' (8 fois sur 10) &middot; rotation '+fr(f.rot,2)+' %</div><div class="pg">';
+h+='<span class="pk">Prix moyen d\'une vente</span><span>'+eur(f.prix)+'</span>';
+h+='<span class="pk">Volume de transactions</span><span>'+eur(f.vol)+'</span>';
+h+='<span class="pk">Honoraires du march&eacute; ('+fr(F.hon,1)+' %)</span><span>'+eur(f.hon)+'</span>';
+h+='<span class="pk">Vos ventes ('+fr(F.pm,1)+' %)</span><span>'+fr(f.nv,1)+'</span>';
+h+='<span class="pk">Votre CA</span><span>'+eur(f.ca)+'</span>';
+h+='<span class="pk">CA &agrave; '+fr(F.obj,1)+' % de part</span><span>'+eur(f.cao)+'</span>';
+h+='<span class="pk">Potentiel suppl&eacute;mentaire</span><span style="color:#7fd1a8">'+(f.gap>0?'+ ':'')+eur(Math.abs(f.gap))+'</span>';
+return h+'</div>'}
+var fSort='v',fDir=-1;
+function renderF(){['hon','pm','obj'].forEach(function(k){var e=document.getElementById('f-'+k);if(document.activeElement!==e)e.value=String(F[k]).replace('.',',')});
+document.querySelectorAll('#f-sc .fb').forEach(function(b){b.classList.toggle('ac',b.dataset.s===F.sc)});
+var R=Z.map(function(z,i){var f=fz(i);f.name=z.name;f.i=i;return f});var T={v:0,vol:0,hon:0,nv:0,ca:0,cao:0,gap:0,lg:0};R.forEach(function(f){['v','vol','hon','nv','ca','cao','gap'].forEach(function(k){T[k]+=f[k]})});Z.forEach(function(z){T.lg+=z.lg});
+var tlo=qt(T.v,6,.1),thi=qt(T.v,6,.9);
+var k='';function card(l,v,s,hi){k+='<div class="kc'+(hi?' hi':'')+'"><div class="kl">'+l+'</div><div class="kv">'+v+'</div><div class="ks">'+s+'</div></div>'}
+card('Ventes pr&eacute;vues '+PV.an,fr(Math.round(T.v)),'fourchette '+fr(tlo)+' &agrave; '+fr(thi)+' &middot; '+fr(Math.round(T.v/12))+' par mois');
+card('Taux de rotation pr&eacute;vu',fr(T.v/T.lg*100,2)+' %','1 logement sur '+Math.round(T.lg/T.v)+' vendu dans l\'ann&eacute;e');
+card('Volume de transactions',eur(T.vol),'prix moyen '+eur(T.vol/T.v)+' par vente');
+card('Honoraires du march&eacute;',eur(T.hon),'si toutes les ventes passaient par une agence, &agrave; '+fr(F.hon,1)+' %');
+card('Votre CA ('+fr(F.pm,1)+' % de part)',eur(T.ca),fr(Math.round(T.nv))+' ventes &middot; '+eur(T.ca/12)+' par mois',1);
+card('Votre CA &agrave; '+fr(F.obj,1)+' % de part',eur(T.cao),fr(Math.round(T.v*F.obj/100))+' ventes &middot; potentiel suppl&eacute;mentaire '+(T.gap>=0?'+':'&minus;')+eur(Math.abs(T.gap)),1);
+document.getElementById('f-kpi').innerHTML=k;
+var cols=[['name','Quartier'],['v','Ventes pr&eacute;vues'],['lo','Fourchette'],['rot','Rotation'],['prix','Prix moyen'],['vol','Volume de transactions'],['hon','Honoraires du march&eacute;'],['nv','Vos ventes'],['ca','Votre CA'],['cao','CA &agrave; l\'objectif'],['gap','Potentiel suppl&eacute;mentaire']];
+R.sort(function(a,b){var x=a[fSort],y=b[fSort];return(x<y?-1:x>y?1:0)*fDir});var mxv=Math.max.apply(null,R.map(function(f){return f.gap}))||1;
+var h='<tr>'+cols.map(function(c){return'<th data-k="'+c[0]+'" class="'+(c[0]===fSort?'so':'')+'">'+c[1]+(c[0]===fSort?(fDir<0?' &#9660;':' &#9650;'):'')+'</th>'}).join('')+'</tr>';
+R.forEach(function(f){h+='<tr class="zr" data-i="'+f.i+'"><td>'+esc(f.name)+'</td><td><b>'+Math.round(f.v)+'</b></td><td style="color:rgba(255,255,255,.55)">'+f.lo+'&ndash;'+f.hi+'</td><td>'+fr(f.rot,2)+' %</td><td>'+eur(f.prix)+'</td><td>'+eur(f.vol)+'</td><td>'+eur(f.hon)+'</td><td>'+fr(f.nv,1)+'</td><td><b>'+eur(f.ca)+'</b></td><td>'+eur(f.cao)+'</td><td class="pos">'+(f.gap>=0?'+ ':'&minus; ')+eur(Math.abs(f.gap))+'<span class="bar" style="width:'+Math.max(0,Math.round(f.gap/mxv*50))+'px;background:#2a8f6d"></span></td></tr>'});
+h+='<tr class="tot"><td>__VILLE__</td><td>'+fr(Math.round(T.v))+'</td><td>'+fr(tlo)+'&ndash;'+fr(thi)+'</td><td>'+fr(T.v/T.lg*100,2)+' %</td><td>'+eur(T.vol/T.v)+'</td><td>'+eur(T.vol)+'</td><td>'+eur(T.hon)+'</td><td>'+fr(T.nv,1)+'</td><td>'+eur(T.ca)+'</td><td>'+eur(T.cao)+'</td><td>'+(T.gap>=0?'+ ':'&minus; ')+eur(Math.abs(T.gap))+'</td></tr>';
+document.getElementById('tf').innerHTML=h;
+// mois par mois sur l'annee cible
+var M=[],mh='<tr><th>'+PV.an+'</th>',r1='<tr><td>Ventes pr&eacute;vues</td>',r2='<tr><td>Honoraires du march&eacute;</td>',r3='<tr><td>Votre CA</td>',r4='<tr><td>CA &agrave; l\'objectif</td>';
+var tvp=T.v,thp=T.hon;for(var m=0;m<12;m++){var d=new Date(PV.an,m,1),n=new Date(PV.an,m+1,0).getDate(),sh=0;for(var j=0;j<n;j++){var dd=new Date(PV.an,m,1+j);sh+=PV.P[doy(dd)]}
+mh+='<th>'+MOIS[m]+'</th>';r1+='<td><b>'+Math.round(tvp*sh)+'</b></td>';r2+='<td>'+eur(thp*sh)+'</td>';r3+='<td>'+eur(T.ca*sh)+'</td>';r4+='<td>'+eur(T.cao*sh)+'</td>'}
+document.getElementById('tm').innerHTML=mh+'</tr>'+r1+'</tr>'+r2+'</tr>'+r3+'</tr>'+r4+'</tr>'}
+function fparam(k,v){var x=parseFloat(String(v).replace(',','.'));if(isNaN(x)||x<0)return;F[k]=x;fsave();renderF();render()}
+['hon','pm','obj'].forEach(function(k){document.getElementById('f-'+k).addEventListener('input',function(){fparam(k,this.value)})});
+document.getElementById('f-sc').addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;F.sc=b.dataset.s;fsave();renderF();render()});
+document.getElementById('tf').addEventListener('click',function(e){var th=e.target.closest('th');if(th){var k=th.dataset.k;if(k===fSort)fDir=-fDir;else{fSort=k;fDir=k==='name'?1:-1}renderF();return}
+var tr=e.target.closest('tr.zr');if(!tr)return;var z=Z[+tr.dataset.i];setVue('p');show('carte');map.fitBounds(z.poly.getBounds(),{padding:[60,60]});L.popup({maxWidth:300}).setLatLng(z.ctr).setContent(zonePopF(z)).openOn(map)});
+function setVue(v){F.v=v;document.querySelectorAll('#g-vue .fb').forEach(function(b){b.classList.toggle('ac',b.dataset.v===v)});document.getElementById('g-ind').style.display=v==='p'?'flex':'none';
+['g-per','g-type','g-base'].forEach(function(id){document.getElementById(id).style.display=(v==='h'||(v==='m'&&id!=='g-base'))?'flex':'none'});map.closePopup();if(window.imLayer){if(v==='i'){if(!map.hasLayer(imLayer))map.addLayer(imLayer)}else if(map.hasLayer(imLayer))map.removeLayer(imLayer)}if(window.restyle)restyle();if(window.dLayer){if(v==='d'){dMarkers();if(!map.hasLayer(dLayer))map.addLayer(dLayer)}else if(map.hasLayer(dLayer))map.removeLayer(dLayer)}render()}
+document.getElementById('g-vue').addEventListener('click',function(e){var b=e.target.closest('.fb');if(b)setVue(b.dataset.v)});
+document.getElementById('g-ind').addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;F.ind=b.dataset.i;this.querySelectorAll('.fb').forEach(function(x){x.classList.toggle('ac',x===b)});render()});
+document.getElementById('vtab-f').addEventListener('click',function(){show('f');renderF()});
+// ---------------- Suivi DPE ----------------
+var dState={p:'h',q:-1};
+function sum(a,n){var s=0;for(var i=0;i<(n===undefined?a.length:n);i++)s+=a[i];return s}
+function dz(i){var a=sum(DS.att[i],DS.mois),r=sum(DS.reel[i],DS.mois),e=a>0?(r-a)/a*100:0,R0=PV.R[i];
+ return{att:a,reel:r,e:e,st:e>=15?'a':e<=-15?'r':'n',vp:R0,vc:R0*(0.5+0.5*(a>0?r/a:1)),tr:DS.transfo[i],d12:DS.d12[i],prep:DS.d12[i]*DS.transfo[i]/100,ratio:DS.ratio[i]}}
+function stl(s){return s==='a'?'<span class="st-a">En avance</span>':s==='r'?'<span class="st-r">En retard</span>':'<span class="st-n">Conforme</span>'}
+function prio(a){return a[9]>=10?'h':a[9]>=4?'m':'n'}
+function prl(p){return p==='h'?'<span class="pill pr-h">Haute</span>':p==='m'?'<span class="pill pr-m">Moyenne</span>':'<span class="pill pr-n">Normale</span>'}
+function zonePopD(z){var d=dz(z.i);var h='<div class="pt">'+esc(z.name)+'</div><div class="pk">Suivi DPE '+DS.an+' &middot; DPE jusqu\'au '+DS.dlast+'</div>';
+h+='<div class="pr">'+(d.e>=0?'+':'&minus;')+fr(Math.abs(Math.round(d.e)))+' %</div><div class="pk">'+stl(d.st)+' : '+d.reel+' DPE pour '+fr(d.att,0)+' attendus depuis janvier</div><div class="pg">';
+h+='<span class="pk">Ventes pr&eacute;vues (12 mois)</span><span>'+fr(d.vp,0)+'</span><span class="pk">Ventes corrig&eacute;es par les DPE</span><span>'+fr(d.vc,0)+'</span>';
+h+='<span class="pk">DPE des 12 derniers mois</span><span>'+d.d12+'</span><span class="pk">Part des DPE suivis d\'une vente</span><span>'+d.tr+' %</span><span class="pk">Ventes en pr&eacute;paration</span><span>'+fr(d.prep,0)+'</span>';
+var nh=DS.al.filter(function(a){return a[8]===z.i&&prio(a)==='h'}).length;h+='<span class="pk">DPE prioritaires ('+DS.jours+' j)</span><span>'+nh+'</span></div>';return h}
+function alPop(a){var p=prio(a);return'<div class="pt">'+esc(a[3])+'</div><div class="pk">'+esc(Z[a[8]].name)+(a[4]?' &middot; '+esc(a[4]):'')+'</div><div style="margin:6px 0">'+prl(p)+' <b style="color:#e07c4f;font-size:16px;margin-left:6px">'+a[10]+' %</b> <span class="pk">de chance de vente dans l\'ann&eacute;e</span></div><div class="pg">'+
+'<span class="pk">DPE du</span><span>'+dfr(a[2])+'</span><span class="pk">Logement</span><span>'+(a[7]==='M'?'Maison':'Appartement')+(a[5]?' &middot; '+a[5]+' m&sup2;':'')+'</span><span class="pk">&Eacute;tiquette</span><span>'+esc(a[6])+'</span><span class="pk">Ventes &agrave; l\'adresse depuis 2021</span><span>'+a[9]+'</span></div>'+
+'<div style="margin-top:6px"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent(a[3]+' __CP__ __VILLE__')+'">Google Maps</a> &middot; <a target="_blank" rel="noopener" href="https://maps.google.com/maps?q=&layer=c&cbll='+a[0]+','+a[1]+'">Street View</a></div>'}
+var dLayer=null;
+function dMarkers(){if(!dLayer)return;dLayer.clearLayers();DS.al.forEach(function(a){var p=prio(a);if(p==='n')return;var c=p==='h'?'#e07c4f':'#f3c9a8';
+ var m=L.marker([a[0],a[1]],{zIndexOffset:p==='h'?600:400,icon:L.divIcon({className:'',iconSize:[14,14],iconAnchor:[7,7],html:'<div style="width:11px;height:11px;background:'+c+';border:2px solid #1a2744;transform:rotate(45deg);box-shadow:0 1px 4px rgba(0,0,0,.5)"></div>'})});m.bindPopup(alPop(a),{maxWidth:290});dLayer.addLayer(m)})}
+var dSort='e',dDir=-1;
+function renderD(){if(!DS)return;
+document.querySelectorAll('.an-d').forEach(function(e){e.textContent=DS.an});document.querySelectorAll('.dl-d').forEach(function(e){e.textContent=DS.dlast});document.querySelectorAll('.j-d').forEach(function(e){e.textContent=DS.jours});document.querySelectorAll('.ans-d').forEach(function(e){e.textContent=DS.ans_ratio.join('-')});
+var R=Z.map(function(z,i){var d=dz(i);d.name=z.name;d.i=i;return d});
+var T={att:0,reel:0,vp:0,vc:0,d12:0,prep:0};R.forEach(function(d){for(var k in T)T[k]+=d[k]});var te=(T.reel-T.att)/T.att*100;
+var na=R.filter(function(d){return d.st==='a'}).length,nr=R.filter(function(d){return d.st==='r'}).length;
+var hp=DS.al.filter(function(a){return prio(a)==='h'}).length,mp=DS.al.filter(function(a){return prio(a)==='m'}).length;
+var k='';function card(l,v,s,hi){k+='<div class="kc'+(hi?' hi':'')+'"><div class="kl">'+l+'</div><div class="kv">'+v+'</div><div class="ks">'+s+'</div></div>'}
+card('DPE depuis janvier '+DS.an,fr(T.reel),'pour '+fr(T.att,0)+' attendus ('+(te>=0?'+':'&minus;')+fr(Math.abs(Math.round(te)))+' %)');
+card('Quartiers en avance',na,'au moins +15 % de DPE par rapport &agrave; l\'attendu',na>0);
+card('Quartiers en retard',nr,'au moins &minus;15 % de DPE par rapport &agrave; l\'attendu');
+card('Ventes corrig&eacute;es (12 mois)',fr(T.vc,0),'pr&eacute;vision de la carte : '+fr(T.vp,0));
+card('Ventes en pr&eacute;paration',fr(T.prep,0),'issues des '+fr(T.d12)+' DPE des 12 derniers mois');
+card('DPE prioritaires',hp,mp+' de priorit&eacute; moyenne, sur les '+DS.jours+' derniers jours',1);
+document.getElementById('d-kpi').innerHTML=k;
+var cols=[['name','Quartier'],['att','DPE attendus'],['reel','DPE r&eacute;els'],['e','&Eacute;cart'],['st','Statut'],['vp','Ventes pr&eacute;vues'],['vc','Ventes corrig&eacute;es'],['d12','DPE 12 mois'],['tr','DPE suivis d\'une vente'],['prep','Ventes en pr&eacute;paration']];
+R.sort(function(a,b){var x=a[dSort],y=b[dSort];return(x<y?-1:x>y?1:0)*dDir});
+var h='<tr>'+cols.map(function(c){return'<th data-k="'+c[0]+'" class="'+(c[0]===dSort?'so':'')+'">'+c[1]+(c[0]===dSort?(dDir<0?' &#9660;':' &#9650;'):'')+'</th>'}).join('')+'</tr>';
+R.forEach(function(d){h+='<tr class="zr" data-i="'+d.i+'"><td>'+esc(d.name)+'</td><td>'+fr(d.att,0)+'</td><td><b>'+d.reel+'</b></td><td>'+(d.e>=0?'+':'&minus;')+fr(Math.abs(Math.round(d.e)))+' %</td><td>'+stl(d.st)+'</td><td>'+fr(d.vp,0)+'</td><td><b>'+fr(d.vc,0)+'</b></td><td>'+d.d12+'</td><td>'+d.tr+' %</td><td>'+fr(d.prep,0)+'</td></tr>'});
+h+='<tr class="tot"><td>__VILLE__</td><td>'+fr(T.att,0)+'</td><td>'+fr(T.reel)+'</td><td>'+(te>=0?'+':'&minus;')+fr(Math.abs(Math.round(te)))+' %</td><td></td><td>'+fr(T.vp,0)+'</td><td>'+fr(T.vc,0)+'</td><td>'+fr(T.d12)+'</td><td>'+DS.t_ville+' %</td><td>'+fr(T.prep,0)+'</td></tr>';
+document.getElementById('td').innerHTML=h;
+var mh='<tr><th>Quartier</th>';for(var m=0;m<DS.mois;m++)mh+='<th>'+MOIS[m]+'</th>';mh+='</tr>';
+Z.forEach(function(z,i){mh+='<tr><td>'+esc(z.name)+'</td>';for(var m=0;m<DS.mois;m++){var a=DS.att[i][m],r=DS.reel[i][m],e=a>0?(r-a)/a:0;var bg=a<1?'':e>=.3?'rgba(42,143,109,.45)':e>=.1?'rgba(42,143,109,.2)':e<=-.3?'rgba(207,64,64,.4)':e<=-.1?'rgba(207,64,64,.18)':'';mh+='<td style="background:'+bg+'"><b>'+r+'</b><small>'+fr(a,0)+'</small></td>'}mh+='</tr>'});
+document.getElementById('tdm').innerHTML=mh;renderAl()}
+function renderAl(){var A=DS.al.filter(function(a){var p=prio(a);return(dState.p==='a'||p==='h'||(dState.p==='m'&&p==='m'))&&(dState.q<0||a[8]===dState.q)});
+var t='<tr><th style="text-align:left">Adresse</th><th style="text-align:left">Logement</th><th style="text-align:left">Quartier</th><th>DPE du</th><th>Surface</th><th>&Eacute;tiq.</th><th>Ventes &agrave; l\'adresse</th><th>Priorit&eacute;</th><th>Chance de vente</th></tr>';
+A.forEach(function(a){var j=DS.al.indexOf(a);t+='<tr class="zr" data-j="'+j+'"><td>'+esc(a[3])+'</td><td style="text-align:left;color:rgba(255,255,255,.6);white-space:normal;max-width:220px">'+esc(a[4]||'')+'</td><td style="text-align:left;color:rgba(255,255,255,.6)">'+esc(Z[a[8]].name)+'</td><td>'+dfr(a[2])+'</td><td>'+(a[5]?a[5]+' m&sup2;':'')+'</td><td>'+esc(a[6])+'</td><td>'+a[9]+'</td><td>'+prl(prio(a))+'</td><td><b>'+a[10]+' %</b></td></tr>'});
+if(!A.length)t+='<tr><td colspan="9" style="text-align:center;color:rgba(255,255,255,.5)">Aucun DPE pour ce filtre</td></tr>';
+document.getElementById('ta2').innerHTML=t}
+if(DS){dLayer=L.layerGroup();
+ Z.forEach(function(z,i){var o=document.createElement('option');o.value=i;o.textContent=z.name;document.getElementById('d-q').appendChild(o)});
+ document.getElementById('vtab-d').addEventListener('click',function(){show('d');renderD()});
+ document.getElementById('d-pr').addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;dState.p=b.dataset.p;this.querySelectorAll('.fb').forEach(function(x){x.classList.toggle('ac',x===b)});renderAl()});
+ document.getElementById('d-q').addEventListener('change',function(){dState.q=+this.value;renderAl()});
+ document.getElementById('td').addEventListener('click',function(e){var th=e.target.closest('th');if(th){var k=th.dataset.k;if(k===dSort)dDir=-dDir;else{dSort=k;dDir=k==='name'?1:-1}renderD();return}var tr=e.target.closest('tr.zr');if(!tr)return;var z=Z[+tr.dataset.i];setVue('d');show('carte');map.fitBounds(z.poly.getBounds(),{padding:[60,60]});L.popup({maxWidth:300}).setLatLng(z.ctr).setContent(zonePopD(z)).openOn(map)});
+ document.getElementById('ta2').addEventListener('click',function(e){var tr=e.target.closest('tr.zr');if(!tr)return;var a=DS.al[+tr.dataset.j];setVue('d');show('carte');map.setView([a[0],a[1]],18.5);L.popup({maxWidth:290}).setLatLng([a[0],a[1]]).setContent(alPop(a)).openOn(map)});
+}else{document.getElementById('vtab-d').style.display='none';document.getElementById('vb-d').style.display='none'}
+// ---------------- Immeubles ----------------
+var IMB=[1.5,2.5,3.5,4.5,6,8];var imSt={q:-1,m:0,s:'',k:8,d:-1};
+function imRad(l){return Math.min(18,3.5+Math.sqrt(l)*.9)}
+function ybar(by){var y0=IMS.ans;return'<span class="ybar">'+by.map(function(n,i){return'<i class="'+(n?'on':'')+'" title="'+y0[i]+'">'+n+'</i>'}).join('')+'</span>'}
+function imPop(b){var y0=IMS.ans;return'<div class="pt"><b>'+esc(b[2])+'</b>'+(b[11]?'<br><span style="color:#888">'+esc(b[11])+'</span>':'')+'</div><div class="pg">'+
+'<span class="pk">Logements (copropri&eacute;t&eacute;)</span><span>'+fr(b[3])+'</span>'+(b[4]?'<span class="pk">Construction</span><span>'+esc(b[4].toLowerCase())+'</span>':'')+
+'<span class="pk">Ventes '+y0[0]+'-'+y0[y0.length-1]+'</span><span>'+b[5].reduce(function(a,c){return a+c},0)+'</span>'+
+'<span class="pk">Taux de rotation</span><span>'+fr(b[6],1)+' % / an</span><span class="pk">Taux retenu</span><span><b>'+fr(b[7],1)+' %</b></span>'+
+'<span class="pk">Ventes attendues 12 mois</span><span>'+fr(b[8],1)+'</span><span class="pk">Chance d&rsquo;au moins 1 vente</span><span><b>'+b[9]+' %</b></span>'+
+'<span class="pk">Quartier</span><span>'+esc(Z[b[10]].name)+'</span></div><div style="margin-top:6px">'+ybar(b[5])+' <small style="color:#888">ventes par ann&eacute;e '+y0[0]+' &rarr; '+y0[y0.length-1]+'</small></div>'}
+if(IM&&IM.length){imLayer=L.layerGroup();var imR=L.canvas({padding:.3});
+ IM.slice().sort(function(a,b){return b[3]-a[3]}).forEach(function(b){var c=colB(b[7],IMB);L.circleMarker([b[0],b[1]],{renderer:imR,radius:imRad(b[3]),color:'#1a2744',weight:1,fillColor:c,fillOpacity:.9}).bindPopup(function(){return imPop(b)},{maxWidth:300}).addTo(imLayer)});
+ Z.forEach(function(z,i){var o=document.createElement('option');o.value=i;o.textContent=z.name;document.getElementById('im-q').appendChild(o)});
+ document.getElementById('vtab-im').addEventListener('click',function(){show('im');renderIm()});
+ document.getElementById('im-q').addEventListener('change',function(){imSt.q=+this.value;renderIm()});
+ document.getElementById('im-s').addEventListener('input',function(){imSt.s=this.value;renderIm()});
+ document.getElementById('im-taille').addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;imSt.m=+b.dataset.m;this.querySelectorAll('.fb').forEach(function(x){x.classList.toggle('ac',x===b)});renderIm()});
+ document.getElementById('tim').addEventListener('click',function(e){var th=e.target.closest('th');if(th&&th.dataset.k){var k=+th.dataset.k;if(k===imSt.k)imSt.d=-imSt.d;else{imSt.k=k;imSt.d=k===2?1:-1}renderIm();return}var tr=e.target.closest('tr.zr');if(!tr)return;var b=IM[+tr.dataset.j];setVue('i');show('carte');map.setView([b[0],b[1]],18);L.popup({maxWidth:300}).setLatLng([b[0],b[1]]).setContent(imPop(b)).openOn(map)});
+}else{document.getElementById('vtab-im').style.display='none';document.getElementById('vb-i').style.display='none'}
+function renderIm(){var q=imSt.s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ var A=IM.map(function(b,j){return{b:b,j:j}}).filter(function(o){var b=o.b;return(imSt.q<0||b[10]===imSt.q)&&b[3]>=imSt.m&&(!q||(b[2]+' '+b[11]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(q)>=0)});
+ var K=imSt.k;A.sort(function(x,y){var a=K===5?x.b[5].reduce(function(s,c){return s+c},0):x.b[K],c=K===5?y.b[5].reduce(function(s,c){return s+c},0):y.b[K];if(K===10){a=Z[a].name;c=Z[c].name}return(a<c?-1:a>c?1:0)*imSt.d});
+ var tl=IM.reduce(function(s,b){return s+b[3]},0),tv=IM.reduce(function(s,b){return s+b[8]},0),n50=IM.filter(function(b){return b[9]>=50}).length,ans=IMS.ans;
+ var k='';function card(l,v,s,hi){k+='<div class="kc'+(hi?' hi':'')+'"><div class="kl">'+l+'</div><div class="kv">'+v+'</div><div class="ks">'+s+'</div></div>'}
+ card('Immeubles en copropri&eacute;t&eacute;',fr(IM.length),fr(tl)+' logements');
+ card('Ventes rattach&eacute;es',fr(IMS.ventes),ans[0]+'-'+ans[ans.length-1]);
+ card('Taux moyen des copropri&eacute;t&eacute;s',fr(IMS.ventes/ans.length/tl*100,1)+' %','des logements vendus chaque ann&eacute;e');
+ card('Ventes attendues (12 mois)',fr(tv,0),'dans ces immeubles');
+ card('Immeubles &agrave; 50 % et plus',fr(n50),'de chance d&rsquo;au moins une vente en 12 mois',1);
+ document.getElementById('im-kpi').innerHTML=k;
+ var cols=[[2,'Adresse'],[10,'Quartier'],[3,'Logements'],[4,'Construction'],[5,'Ventes '+ans[0]+'-'+ans[ans.length-1]],[6,'Taux brut'],[7,'Taux retenu'],[8,'Ventes attendues 12 mois'],[9,'Chance d\'au moins 1 vente']];
+ var h='<tr>'+cols.map(function(c){return'<th data-k="'+c[0]+'" class="'+(c[0]===imSt.k?'so':'')+'">'+c[1]+(c[0]===imSt.k?(imSt.d<0?' &#9660;':' &#9650;'):'')+'</th>'}).join('')+'</tr>';
+ A.slice(0,400).forEach(function(o){var b=o.b;h+='<tr class="zr" data-j="'+o.j+'"><td><span class="sw" style="background:'+colB(b[7],IMB)+'"></span>'+esc(b[2])+(b[11]?'<br><small style="color:rgba(255,255,255,.45)">'+esc(b[11])+'</small>':'')+'</td><td style="color:rgba(255,255,255,.6)">'+esc(Z[b[10]].name)+'</td><td>'+fr(b[3])+'</td><td style="font-size:11px;color:rgba(255,255,255,.6)">'+esc((b[4]||'').toLowerCase())+'</td><td>'+ybar(b[5])+'</td><td>'+fr(b[6],1)+' %</td><td><b>'+fr(b[7],1)+' %</b></td><td>'+fr(b[8],1)+'</td><td><b>'+b[9]+' %</b></td></tr>'});
+ if(A.length>400)h+='<tr><td colspan="9" style="text-align:center;color:rgba(255,255,255,.5)">'+fr(A.length-400)+' autres immeubles : affinez avec les filtres</td></tr>';
+ if(!A.length)h+='<tr><td colspan="9" style="text-align:center;color:rgba(255,255,255,.5)">Aucun immeuble pour ce filtre</td></tr>';
+ document.getElementById('tim').innerHTML=h}
+// ---------------- Previsions ----------------
+var pv={g:'m',b:0,sel:null};var MOIS=['janv.','f\u00e9vr.','mars','avr.','mai','juin','juil.','ao\u00fbt','sept.','oct.','nov.','d\u00e9c.'];
+var PV_START=new Date(PV.start[0],PV.start[1]-1,1),PV_WEEK0=new Date(PV.week0[0],PV.week0[1]-1,PV.week0[2]);
+function doy(d){var m=d.getMonth(),j=d.getDate();if(m===1&&j===29)j=28;return Math.round((Date.UTC(2001,m,j)-Date.UTC(2001,0,1))/864e5)}
+function share(d0,n){var s=0;for(var k=0;k<n;k++){var d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+k);s+=PV.P[(doy(d)+pv.b)%365]}return s}
+function qt(mu,phi,p){if(mu<=0)return 0;var k=0,pm,cdf;if(phi<=1.02){pm=Math.exp(-mu);cdf=pm;while(cdf<p&&k<5000){k++;pm*=mu/k;cdf+=pm}return k}
+var r=mu/(phi-1),q=1/phi;pm=Math.pow(q,r);cdf=pm;while(cdf<p&&k<5000){k++;pm*=(k-1+r)/k*(1-q);cdf+=pm}return k}
+function p1(mu,phi){return phi<=1.02?1-Math.exp(-mu):1-Math.pow(1/phi,mu/(phi-1))}
+function periods(){var out=[];if(pv.g==='m'){for(var i=0;i<12;i++){var d=new Date(PV_START.getFullYear(),PV_START.getMonth()+i,1);var n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();out.push({d:d,n:n,lab:MOIS[d.getMonth()],sub:String(d.getFullYear()),full:MOIS[d.getMonth()]+' '+d.getFullYear()})}}
+else{for(var i=0;i<52;i++){var d=new Date(PV_WEEK0.getFullYear(),PV_WEEK0.getMonth(),PV_WEEK0.getDate()+i*7);out.push({d:d,n:7,lab:('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2),sub:String(d.getFullYear()),full:'la semaine du '+d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear()})}}
+out.forEach(function(p){p.s=share(p.d,p.n)});return out}
+function heat(mu,mx){var a=Math.min(1,mu/mx);return'rgba(224,124,79,'+(0.08+a*0.72).toFixed(2)+')'}
+function cell(mu,phi,mx,key,tot){var lo=qt(mu,phi,.1),hi=qt(mu,phi,.9);return'<td data-k="'+key+'" class="'+(tot?'tt':'')+(pv.sel===key?' sel':'')+'" style="'+(tot?'':'background:'+heat(mu,mx))+'"><b>'+Math.round(mu)+'</b><small>'+lo+'&ndash;'+hi+'</small></td>'}
+function say(name,p,mu,phi){var lo=qt(mu,phi,.1),hi=qt(mu,phi,.9),pr=Math.round(p1(mu,phi)*100);var what=pv.b?'compromis sign\u00e9'+(Math.round(mu)>1?'s':''):'vente'+(Math.round(mu)>1?'s':'')+' sign\u00e9e'+(Math.round(mu)>1?'s':'');
+return'<b>'+esc(name)+'</b>, '+p.full+' : <b>'+Math.round(mu)+' '+what+'</b> le plus probable (moyenne attendue '+fr(mu,1)+'), fourchette <b>'+lo+' \u00e0 '+hi+'</b> 8 fois sur 10'+(mu<3?', <b>'+pr+' %</b> de chances qu\'il y en ait au moins '+(pv.b?'un':'une'):'')+'.'}
+var PVC={};
+function renderPrev(){var PP=periods(),phi=pv.g==='m'?PV.phi_m:PV.phi_w;var tot=PV.R.reduce(function(a,b){return a+b},0);
+var mx=0;PV.R.forEach(function(r){PP.forEach(function(p){mx=Math.max(mx,r*p.s)})});PVC={};
+var h='<tr><th>Quartier</th>'+PP.map(function(p){return'<th>'+p.lab+'<small>'+p.sub+'</small></th>'}).join('')+'<th>12 mois</th></tr>';
+var order=Z.map(function(z,i){return i}).sort(function(a,b){return PV.R[b]-PV.R[a]});
+order.forEach(function(i){var z=Z[i];h+='<tr><td>'+esc(z.name)+'</td>';PP.forEach(function(p,j){var mu=PV.R[i]*p.s,k=i+'_'+j;PVC[k]=[z.name,p,mu,phi];h+=cell(mu,phi,mx,k)});
+var k=i+'_t';PVC[k]=[z.name,{full:'sur les 12 prochains mois'},PV.R[i],1.6];h+=cell(PV.R[i],1.6,mx,k,1)+'</tr>'});
+h+='<tr class="tot"><td>__VILLE__</td>';PP.forEach(function(p,j){var mu=tot*p.s,k='v_'+j;PVC[k]=['__VILLE__',p,mu,phi*1.6];h+=cell(mu,phi*1.6,mx,k,1)});PVC['v_t']=['__VILLE__',{full:'sur les 12 prochains mois'},tot,6];h+=cell(tot,6,mx,'v_t',1)+'</tr>';
+document.getElementById('tp').innerHTML=h;
+if(!pv.sel||!PVC[pv.sel])pv.sel=order[0]+'_0';var c=PVC[pv.sel];document.getElementById('pv-say').innerHTML=say(c[0],c[1],c[2],c[3]);
+var el=document.querySelector('#tp td[data-k="'+pv.sel+'"]');if(el)el.classList.add('sel');
+// adresses
+var W=PV.W,A={};
+S.forEach(function(r){var a=A[r[8]]||(A[r[8]]={a:r[8],n:0,mu:0,z:r[9],la:r[0],lo:r[1],last:0});a.n++;a.mu+=(W[Math.floor(r[2]/10000)]||0);if(r[2]>a.last)a.last=r[2]});
+var L=Object.keys(A).map(function(k){return A[k]}).filter(function(a){return a.n>=4&&/^\d/.test(a.a)}).sort(function(a,b){return b.mu-a.mu}).slice(0,40);
+var t='<tr><th style="text-align:left">Adresse</th><th style="text-align:left">Quartier</th><th>Ventes '+PERIODE+'</th><th>Ventes attendues / 12 mois</th><th>Chance d\'au moins 1 vente</th><th>Derni&egrave;re vente</th></tr>';
+L.forEach(function(a){t+='<tr class="zr" data-la="'+a.la+'" data-lo="'+a.lo+'"><td>'+esc(a.a)+'</td><td style="text-align:left;color:rgba(255,255,255,.55)">'+esc(Z[a.z].name)+'</td><td>'+a.n+'</td><td><b>'+fr(a.mu,1)+'</b></td><td>'+(a.mu>4.6?'&gt; 99':Math.round((1-Math.exp(-a.mu))*100))+' %</td><td>'+dfr(a.last)+'</td></tr>'});
+document.getElementById('ta').innerHTML=t}
+document.getElementById('tp').addEventListener('click',function(e){var td=e.target.closest('td[data-k]');if(!td)return;pv.sel=td.dataset.k;document.querySelectorAll('#tp td.sel').forEach(function(x){x.classList.remove('sel')});td.classList.add('sel');var c=PVC[pv.sel];document.getElementById('pv-say').innerHTML=say(c[0],c[1],c[2],c[3])});
+document.getElementById('ta').addEventListener('click',function(e){var tr=e.target.closest('tr.zr');if(!tr)return;show('carte');if(!cur.p){cur.p=1;var b=document.querySelector('#g-pts .fb');b.classList.add('ac');b.textContent='Masquer les ventes (points)';render()}map.setView([+tr.dataset.la,+tr.dataset.lo],18.5)});
+document.getElementById('pv-g').addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;this.querySelectorAll('.fb').forEach(function(x){x.classList.remove('ac')});b.classList.add('ac');pv.g=b.dataset.g;pv.sel=null;renderPrev()});
+document.getElementById('pv-b').addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;this.querySelectorAll('.fb').forEach(function(x){x.classList.remove('ac')});b.classList.add('ac');pv.b=+b.dataset.b;renderPrev()});
+Object.keys(PALS).forEach(function(k){var b=document.createElement('button');b.className='fb'+(k===palK?' ac':'');b.dataset.k=k;b.innerHTML='<span style="display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:6px;vertical-align:0;background:linear-gradient(90deg,'+PALS[k][1][1]+','+PALS[k][1][4]+','+PALS[k][1][6]+')"></span>'+PALS[k][0];document.getElementById('g-pal').appendChild(b)});
+document.getElementById('g-pal').addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;palK=b.dataset.k;PAL=PALS[palK][1];try{localStorage.setItem('rot_pal',palK)}catch(er){}
+this.querySelectorAll('.fb').forEach(function(x){x.classList.toggle('ac',x===b)});var r=document.getElementById('ramp');if(r)r.innerHTML=PAL.map(function(c){return'<i style="background:'+c+'"></i>'}).join('');render()});
+render();if(window.ruesOff)setRues(0);else placeRues();
+</script></body></html>

@@ -1,0 +1,119 @@
+[
+ {
+  "mois": "2026-11",
+  "ville": "Boulogne-Billancourt",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 113.0,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Bourg-la-Reine",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 18.1,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Courbevoie",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 70.3,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Gennevilliers",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 10.4,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Issy-les-Moulineaux",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 46.8,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Levallois-Perret",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 69.2,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Montrouge",
+  "dpe_prevus": 142.0,
+  "dpe_reels": null,
+  "ventes_prevues": 44.1,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Nanterre",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 30.1,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Paris 17e",
+  "dpe_prevus": 768.6,
+  "dpe_reels": 723,
+  "ventes_prevues": 196.9,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Puteaux",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 42.6,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Saint-Cloud",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 27.4,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Suresnes",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 37.6,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-11",
+  "ville": "Villeneuve-la-Garenne",
+  "dpe_prevus": null,
+  "dpe_reels": null,
+  "ventes_prevues": 10.6,
+  "ventes_reelles": null,
+  "fait_le": "2026-12-29"
+ }
+]
