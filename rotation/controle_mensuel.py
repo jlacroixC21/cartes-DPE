@@ -101,6 +101,7 @@ def controler_ville(ref):
     V, _ = m.extraire_ventes(lignes)
     V = [x for x in V if x['i'] is not None]
     dvf_fin = max(datetime.date.fromisoformat(x['d']) for x in V)
+    dvf_fin = datetime.date(dvf_fin.year + (dvf_fin.month == 12), dvf_fin.month % 12 + 1, 1) - datetime.timedelta(days=1)  # mois publié en entier
     D, dpe_fin = lire_dpe()
     res = dict(ville=m.VILLE, slug=m.SLUG, dvf_fin=str(dvf_fin), dpe_fin=str(dpe_fin) if dpe_fin else None, annees={})
     for A in (Y - 1, Y):
