@@ -21,7 +21,7 @@ if ademe or '--forcer-cartes' in sys.argv:
 n = 0
 for f in glob.glob(os.path.join(ICI, 'carte-rotation-*.html')):
     s = open(f, encoding='utf-8').read()
-    if s.count('</body>') == 1 and 'setVue(\'p\')' not in s:
+    if s.count('</body>') == 1 and 'g-per{display:none' not in s:
         s = s.replace('</body>', INJ)
     open(os.path.join(RACINE, os.path.basename(f)), 'w', encoding='utf-8').write(s)
     os.remove(f); n += 1
