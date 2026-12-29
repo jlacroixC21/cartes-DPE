@@ -2,8 +2,8 @@
  {
   "mois": "2026-11",
   "ville": "Boulogne-Billancourt",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 456.2,
+  "dpe_reels": 387,
   "ventes_prevues": 113.0,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -11,8 +11,8 @@
  {
   "mois": "2026-11",
   "ville": "Bourg-la-Reine",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 51.3,
+  "dpe_reels": 50,
   "ventes_prevues": 18.1,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -20,8 +20,8 @@
  {
   "mois": "2026-11",
   "ville": "Courbevoie",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 300.9,
+  "dpe_reels": 229,
   "ventes_prevues": 70.3,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -29,8 +29,8 @@
  {
   "mois": "2026-11",
   "ville": "Gennevilliers",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 51.2,
+  "dpe_reels": 31,
   "ventes_prevues": 10.4,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -38,8 +38,8 @@
  {
   "mois": "2026-11",
   "ville": "Issy-les-Moulineaux",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 200.0,
+  "dpe_reels": 163,
   "ventes_prevues": 46.8,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -47,8 +47,8 @@
  {
   "mois": "2026-11",
   "ville": "Levallois-Perret",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 253.8,
+  "dpe_reels": 229,
   "ventes_prevues": 69.2,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -57,7 +57,7 @@
   "mois": "2026-11",
   "ville": "Montrouge",
   "dpe_prevus": 142.0,
-  "dpe_reels": null,
+  "dpe_reels": 135,
   "ventes_prevues": 44.1,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -65,8 +65,8 @@
  {
   "mois": "2026-11",
   "ville": "Nanterre",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 149.8,
+  "dpe_reels": 140,
   "ventes_prevues": 30.1,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -83,8 +83,8 @@
  {
   "mois": "2026-11",
   "ville": "Puteaux",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 174.2,
+  "dpe_reels": 144,
   "ventes_prevues": 42.6,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -92,8 +92,8 @@
  {
   "mois": "2026-11",
   "ville": "Saint-Cloud",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 93.4,
+  "dpe_reels": 71,
   "ventes_prevues": 27.4,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -101,8 +101,8 @@
  {
   "mois": "2026-11",
   "ville": "Suresnes",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 120.3,
+  "dpe_reels": 118,
   "ventes_prevues": 37.6,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
@@ -110,8 +110,8 @@
  {
   "mois": "2026-11",
   "ville": "Villeneuve-la-Garenne",
-  "dpe_prevus": null,
-  "dpe_reels": null,
+  "dpe_prevus": 40.2,
+  "dpe_reels": 18,
   "ventes_prevues": 10.6,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
