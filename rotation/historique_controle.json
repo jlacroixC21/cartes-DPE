@@ -196,5 +196,203 @@
   "ventes_prevues": 10.6,
   "ventes_reelles": null,
   "fait_le": "2026-12-29"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Antony",
+  "dpe_prevus": 148.6,
+  "dpe_reels": null,
+  "ventes_prevues": 68.2,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Asnières-sur-Seine",
+  "dpe_prevus": 295.8,
+  "dpe_reels": null,
+  "ventes_prevues": 110.4,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Boulogne-Billancourt",
+  "dpe_prevus": 456.4,
+  "dpe_reels": null,
+  "ventes_prevues": 153.3,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Bourg-la-Reine",
+  "dpe_prevus": 45.0,
+  "dpe_reels": null,
+  "ventes_prevues": 20.5,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Clichy",
+  "dpe_prevus": 174.1,
+  "dpe_reels": null,
+  "ventes_prevues": 58.7,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Colombes",
+  "dpe_prevus": 187.8,
+  "dpe_reels": null,
+  "ventes_prevues": 69.1,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Courbevoie",
+  "dpe_prevus": 281.7,
+  "dpe_reels": null,
+  "ventes_prevues": 91.9,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Garches",
+  "dpe_prevus": 37.3,
+  "dpe_reels": null,
+  "ventes_prevues": 19.8,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Gennevilliers",
+  "dpe_prevus": 57.7,
+  "dpe_reels": null,
+  "ventes_prevues": 17.0,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Issy-les-Moulineaux",
+  "dpe_prevus": 191.9,
+  "dpe_reels": null,
+  "ventes_prevues": 70.7,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Levallois-Perret",
+  "dpe_prevus": 264.2,
+  "dpe_reels": null,
+  "ventes_prevues": 76.5,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Malakoff",
+  "dpe_prevus": 65.0,
+  "dpe_reels": null,
+  "ventes_prevues": 20.1,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Meudon",
+  "dpe_prevus": 87.4,
+  "dpe_reels": null,
+  "ventes_prevues": 52.2,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Montrouge",
+  "dpe_prevus": 163.8,
+  "dpe_reels": null,
+  "ventes_prevues": 53.2,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Nanterre",
+  "dpe_prevus": 115.3,
+  "dpe_reels": null,
+  "ventes_prevues": 51.7,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Paris 17e",
+  "dpe_prevus": 759.0,
+  "dpe_reels": null,
+  "ventes_prevues": 235.9,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Puteaux",
+  "dpe_prevus": 154.7,
+  "dpe_reels": null,
+  "ventes_prevues": 52.4,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Saint-Cloud",
+  "dpe_prevus": 87.2,
+  "dpe_reels": null,
+  "ventes_prevues": 30.3,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Sceaux",
+  "dpe_prevus": 43.2,
+  "dpe_reels": null,
+  "ventes_prevues": 22.4,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Suresnes",
+  "dpe_prevus": 108.4,
+  "dpe_reels": null,
+  "ventes_prevues": 57.7,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Vanves",
+  "dpe_prevus": 77.5,
+  "dpe_reels": null,
+  "ventes_prevues": 36.5,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
+ },
+ {
+  "mois": "2026-12",
+  "ville": "Villeneuve-la-Garenne",
+  "dpe_prevus": 35.3,
+  "dpe_reels": null,
+  "ventes_prevues": 12.1,
+  "ventes_reelles": null,
+  "fait_le": "2027-01-01"
  }
 ]
